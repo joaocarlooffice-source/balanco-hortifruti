@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>Balanço Hortifruti</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--verde:#14532d;--verde2:#1b6b3a;--laranja:#f59e0b;--creme:#faf7ef;--cartao:#fff;--texto:#1c2420;--suave:#66736b;--borda:#e6e0d2;--vermelho:#b3261e;--azul:#e8f2fb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--creme);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:92px}
+.topo{position:sticky;top:0;z-index:20;background:var(--creme);display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--borda)}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--verde);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;flex:0 0 auto}
+.topo h1{font-size:20px;margin:0;line-height:1.1}
+.topo small{letter-spacing:.18em;color:var(--suave);font-size:11px}
+.versao{margin-left:auto;border:1px solid var(--borda);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--suave)}
+main{max-width:760px;margin:0 auto;padding:16px 14px 8px}
+h2.titulo{font-family:Georgia,"Times New Roman",serif;font-size:34px;margin:6px 0 8px;font-weight:600}
+.sub{color:var(--suave);line-height:1.45;margin:0 0 16px}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 1px 3px rgba(60,50,20,.05)}
+.cartao h3{margin:0 0 8px;font-size:19px}
+.verde{background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.14),transparent 40%),var(--verde);color:#fff;border:none}
+.verde .sub{color:#d7ead9}
+.verde h2{font-family:Georgia,serif;font-size:36px;margin:8px 0}
+.selo{display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px;background:var(--azul);color:#24507a;vertical-align:middle}
+.selo.aberto{background:#e3f4e5;color:var(--verde)}
+.selo.fechado{background:#f6e3e1;color:var(--vermelho)}
+.selo.estimado{background:#fdf0d5;color:#8a5a00}
+.selo.tabela{background:#f1eee4;color:var(--suave)}
+.selo.aprendida{background:#e3f4e5;color:var(--verde)}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grade3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.numero{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:16px}
+.verde .numero{background:rgba(255,255,255,.13);border:none;color:#fff}
+.numero b{font-size:28px;display:block}
+.numero span{color:var(--suave);font-size:14px}
+.verde .numero span{color:#d7ead9}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:17px;font-size:18px;font-weight:600;background:var(--verde);color:#fff;margin:12px 0}
+.btn.laranja{background:var(--laranja);color:#231a00}
+.btn.claro{background:#fff;color:var(--texto);border:1px solid var(--borda)}
+.btn.perigo{background:#fff;color:var(--vermelho);border:1px solid #ecc9c6}
+.btn:disabled{opacity:.45}
+.linha-botoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.linha-botoes .btn{margin:6px 0}
+.atalho{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:18px;text-align:left;width:100%}
+.atalho.destaque{background:var(--verde);color:#fff;border:none}
+.atalho .icone{font-size:28px;display:block;margin-bottom:10px}
+.atalho b{font-size:19px;display:block}
+.atalho span{color:var(--suave);font-size:14px}
+.atalho.destaque span{color:#d7ead9}
+.item{width:100%;text-align:left;background:#fff;border:1px solid var(--borda);border-radius:18px;padding:16px;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.item .info{flex:1;min-width:0}
+.item b{font-size:17px}
+.item small{color:var(--suave);display:block;margin-top:3px;line-height:1.4}
+.item .kg{font-size:19px;font-weight:700;white-space:nowrap}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:14px;border:1px solid var(--borda);border-radius:14px;background:#fbfaf5;color:var(--texto)}
+textarea{min-height:96px;font-family:ui-monospace,monospace;font-size:13px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--verde2);border-color:transparent}
+.campos2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.escolhas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.escolhas.quatro{grid-template-columns:repeat(4,1fr)}
+.escolha{border:1px solid var(--borda);background:#fbfaf5;border-radius:16px;padding:15px 6px;font-weight:600}
+.escolha.ativa{background:var(--verde);color:#fff;border-color:var(--verde)}
+.conta{background:#f4f8f2;border:1px solid #dbe8d8;border-radius:16px;padding:14px 16px;line-height:1.65;margin-top:16px}
+.conta b{font-size:20px}
+.aviso{background:#fdf6e0;border:1px solid #f0dfae;border-radius:14px;padding:12px 14px;color:#6b5200;line-height:1.45;margin:12px 0}
+.erro{background:#fbeae8;border:1px solid #ecc9c6;border-radius:14px;padding:12px 14px;color:var(--vermelho);line-height:1.45;margin:12px 0}
+.ok{background:#e7f5e9;border:1px solid #c4e3c9;border-radius:14px;padding:12px 14px;color:var(--verde);line-height:1.45;margin:12px 0}
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--borda);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.menu button{background:none;border:none;color:var(--suave);font-size:12px;padding:4px 0}
+.menu .mi{display:block;font-size:23px;line-height:1.2}
+.menu button.ativo{color:var(--verde);font-weight:700}
+.voltar{background:none;border:none;color:var(--suave);font-size:16px;padding:4px 0}
+.foto-caixa{position:relative;border:2px dashed var(--borda);border-radius:18px;overflow:hidden;background:#fbfaf5;text-align:center}
+.foto-caixa img{display:block;width:100%;max-height:60vh;object-fit:contain;background:#111}
+.ponto{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--laranja);border:3px solid #fff;color:#231a00;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.ponto.alto{background:#37c978}
+ul.lista{line-height:1.65;padding-left:22px}
+.malha{display:grid;grid-template-columns:repeat(16,1fr);gap:1px;margin-top:10px}
+.malha i{aspect-ratio:1;border-radius:2px;background:#dcead9;display:block}
+.pequeno{font-size:13px;color:var(--suave);line-height:1.5}
+@media(max-width:430px){.grade3{grid-template-columns:repeat(3,1fr);gap:8px}.numero{padding:12px}.numero b{font-size:22px}h2.titulo{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="logo" aria-hidden="true">🌿</div>
+  <div><h1>Balanço Hortifruti</h1><small>HORTIFRUTI</small></div>
+  <span class="versao">v 1.0.0</span>
+</header>
+<main id="app" aria-live="polite"></main>
+<nav class="menu" id="menu" aria-label="Menu principal"></nav>
+<script id="app-logic">
+"use strict";
+/* ===== Lógica pura (testável em node) ===== */
+const CHAVE = "balanco-hortifruti:v1";
+const ESTADOS = ["Arrumado", "Bagunçado / mexicano", "Misto"];
+const PRODUTOS_BASE = [
+ ["alface","Alface","Folhosas leves",120],["couve","Couve","Folhosas leves",150],["cheiro-verde","Cheiro-verde","Folhosas leves",150],
+ ["repolho","Repolho","Folhosas e legumes leves",350],["couve-flor","Couve-flor","Folhosas e legumes leves",300],["brocolis","Brócolis","Folhosas e legumes leves",280],["pimentao","Pimentão","Folhosas e legumes leves",300],
+ ["banana","Banana","Frutas leves/irregulares",320],["uva","Uva","Frutas leves/irregulares",420],["morango","Morango","Frutas leves/irregulares",380],["abacaxi","Abacaxi","Frutas leves/irregulares",420],
+ ["mamao","Mamão","Frutas médias/ovais",430],["manga","Manga","Frutas médias/ovais",450],["maca","Maçã","Frutas médias/ovais",520],["pera","Pera","Frutas médias/ovais",500],["abacate","Abacate","Frutas médias/ovais",450],
+ ["laranja","Laranja","Cítricos e frutos densos",550],["limao","Limão","Cítricos e frutos densos",580],["tomate","Tomate","Cítricos e frutos densos",540],["caqui","Caqui","Cítricos e frutos densos",550],["pepino","Pepino","Cítricos e frutos densos",500],["abobrinha","Abobrinha","Cítricos e frutos densos",450],["berinjela","Berinjela","Cítricos e frutos densos",380],
+ ["batata","Batata","Raízes e tubérculos",640],["batata-doce","Batata-doce","Raízes e tubérculos",600],["cebola","Cebola","Raízes e tubérculos",560],["beterraba","Beterraba","Raízes e tubérculos",620],["cenoura","Cenoura","Raízes e tubérculos",600],["alho","Alho","Raízes e tubérculos",520],["inhame","Inhame","Raízes e tubérculos",580],["mandioca","Mandioca","Raízes e tubérculos",560],["gengibre","Gengibre","Raízes e tubérculos",550],
+ ["melancia","Melancia","Pesados de casca grossa",500],["melao","Melão","Pesados de casca grossa",520],["abobora","Abóbora","Pesados de casca grossa",480],
+ ["chuchu","Chuchu","Outros legumes",480],["vagem","Vagem","Outros legumes",350],["quiabo","Quiabo","Outros legumes",380],["jilo","Jiló","Outros legumes",450],["maxixe","Maxixe","Outros legumes",450],["milho-verde","Milho verde","Outros legumes",450]
+].map(a => ({id:a[0], nome:a[1], familia:a[2], densidadeTabela:a[3]}));
+
+function estadoInicial(){ return {versao:1, produtos:JSON.parse(JSON.stringify(PRODUTOS_BASE)), exemplos:[], treinos:[], inventarios:[]}; }
+function numero(v){ if(typeof v==="number") return v; if(v==null) return NaN; return parseFloat(String(v).trim().replace(/\s/g,"").replace(",",".")); }
+function volumeManual(c,l,a,ocupacaoPct){ return c*l*a*(ocupacaoPct/100); }
+function kgDe(volume,densidade){ return volume*densidade; }
+function densidadeValida(d){ return isFinite(d) && d>=80 && d<=950; }
+/* Média logarítmica ponderada: a tabela entra com peso baixo (1) como ponto
+   de partida; cada exemplo pesa pela qualidade da leitura — um exemplo
+   ruim não derruba o valor. */
+function pesoQualidade(origemVolume, coberturaPct){
+  if(origemVolume==="scan"){
+    if(coberturaPct==null) return 1.25;
+    if(coberturaPct>=90) return 2;
+    if(coberturaPct>=80) return 1.5;
+    return 0.75;
+  }
+  if(origemVolume==="manual") return 1;
+  if(origemVolume==="digitado") return 0.8;
+  if(origemVolume==="foto") return 0.6;
+  return 1;
+}
+function densidadeAprendida(densidadeTabela, exemplos){
+  if(!exemplos.length) return densidadeTabela;
+  let soma = Math.log(densidadeTabela), peso = 1;
+  for(const e of exemplos){ const w = e.pesoQualidade||1; soma += w*Math.log(e.densidade); peso += w; }
+  return Math.exp(soma/peso);
+}
+function densidadeEfetiva(estado, produtoId, estadoBanca){
+  const p = estado.produtos.find(x=>x.id===produtoId);
+  if(!p) return {densidade:450, fonte:"tabela", exemplos:0};
+  const doProduto = estado.exemplos.filter(e=>e.produtoId===produtoId);
+  const mesmoEstado = doProduto.filter(e=>e.estado===estadoBanca);
+  if(mesmoEstado.length) return {densidade:densidadeAprendida(p.densidadeTabela,mesmoEstado), fonte:"aprendida (mesmo estado)", exemplos:mesmoEstado.length, totalExemplos:doProduto.length};
+  if(doProduto.length) return {densidade:densidadeAprendida(p.densidadeTabela,doProduto), fonte:"aprendida", exemplos:doProduto.length, totalExemplos:doProduto.length};
+  return {densidade:p.densidadeTabela, fonte:"tabela", exemplos:0, totalExemplos:0};
+}
+function validarScan(obj){
+  if(!obj || typeof obj!=="object") return {erro:"O scan não veio em formato válido."};
+  const volumeM3 = numero(obj.volumeM3);
+  if(!isFinite(volumeM3) || volumeM3<=0) return {erro:"O scan não traz um volume válido (volumeM3)."};
+  if(volumeM3>5) return {erro:"Volume do scan grande demais para uma banca ("+volumeM3+" m³). Confira o scan."};
+  const scan = {volumeM3};
+  const avg = numero(obj.avgHeightM); if(isFinite(avg)&&avg>=0) scan.avgHeightM=avg;
+  const peak = numero(obj.peakM); if(isFinite(peak)&&peak>=0) scan.peakM=peak;
+  const cov = numero(obj.coveragePct); if(isFinite(cov)) scan.coveragePct=Math.max(0,Math.min(100,cov));
+  const bc = numero(obj.baseComprimentoM); if(isFinite(bc)&&bc>0) scan.baseComprimentoM=bc;
+  const bl = numero(obj.baseLarguraM); if(isFinite(bl)&&bl>0) scan.baseLarguraM=bl;
+  if(obj.mesh16x16!=null){
+    let malha = obj.mesh16x16;
+    if(typeof malha==="string") malha = malha.split(",").map(x=>numero(x));
+    if(Array.isArray(malha)){
+      malha = malha.map(x=>numero(x)).filter(x=>isFinite(x));
+      if(malha.length) scan.mesh16x16 = malha.slice(0,256);
+    }
+  }
+  return {scan};
+}
+function scanDaUrl(busca){
+  const q = new URLSearchParams(busca||"");
+  if(q.get("scan")!=="1" && !q.has("volumeM3")) return null;
+  const obj = {};
+  for(const k of ["volumeM3","avgHeightM","peakM","coveragePct","baseComprimentoM","baseLarguraM","mesh16x16"])
+    if(q.has(k)) obj[k]=q.get(k);
+  const r = validarScan(obj);
+  return r.scan ? {scan:r.scan} : {erro:r.erro};
+}
+function totaisInventario(inv){
+  const t = {bancas:0, kg:0, perda:0, embalagens:0};
+  if(!inv) return t;
+  for(const b of inv.bancas){ t.bancas++; t.kg+=b.kg||0; t.perda+=b.perdaKg||0; t.embalagens+=b.embalagens||0; }
+  return t;
+}
+/* Mesclagem de backup: só acrescenta o que ainda não existe (por id). Nunca apaga. */
+function mesclarBackup(atual, recebido, somenteAprendizado){
+  const r = {produtos:0, exemplos:0, treinos:0, inventarios:0, bancas:0};
+  if(!recebido || typeof recebido!=="object") return r;
+  const juntar = (listaAtual, listaNova, chave) => {
+    if(!Array.isArray(listaNova)) return;
+    const ids = new Set(listaAtual.map(x=>x.id));
+    for(const item of listaNova){ if(item && item.id && !ids.has(item.id)){ listaAtual.push(item); ids.add(item.id); r[chave]++; } }
+  };
+  juntar(atual.produtos, recebido.produtos, "produtos");
+  juntar(atual.exemplos, recebido.exemplos, "exemplos");
+  juntar(atual.treinos, recebido.treinos, "treinos");
+  if(!somenteAprendizado && Array.isArray(recebido.inventarios)){
+    for(const invNovo of recebido.inventarios){
+      if(!invNovo || !invNovo.id) continue;
+      let inv = atual.inventarios.find(x=>x.id===invNovo.id);
+      if(!inv){ inv = JSON.parse(JSON.stringify(invNovo)); inv.bancas=[]; atual.inventarios.push(inv); r.inventarios++; }
+      if(Array.isArray(invNovo.bancas)){
+        const ids = new Set(inv.bancas.map(b=>b.id));
+        for(const b of invNovo.bancas){ if(b && b.id && !ids.has(b.id)){ inv.bancas.push(b); ids.add(b.id); r.bancas++; } }
+      }
+    }
+  }
+  return r;
+}
+function novoId(prefixo){ return prefixo+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8); }
+const BH = {CHAVE,ESTADOS,PRODUTOS_BASE,estadoInicial,numero,volumeManual,kgDe,densidadeValida,pesoQualidade,densidadeAprendida,densidadeEfetiva,validarScan,scanDaUrl,totaisInventario,mesclarBackup,novoId};
+if(typeof globalThis!=="undefined") globalThis.BH = BH;
+
+/* ===== Interface ===== */
+let S = estadoInicial();
+let tela = "inicio";           // inicio | inventario | banca | scanner | base | treinos | backup | ajudas
+let dataAtual = hojeISO();
+let bancaEditando = null;      // id ou null (nova)
+let origemBanca = "manual";    // manual | scan | foto
+let scanPendente = null;       // scan aguardando virar banca
+let fotoPontos = [];           // pontos da foto (só em memória; a foto não é salva)
+let fotoURL = null;
+let treinoAba = "caixas";
+let mensagem = null;           // {tipo, texto}
+
+function hojeISO(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dataBR(iso){ const p=iso.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+function fmt(n,dec){ return (n==null||!isFinite(n)?"0":Number(n).toLocaleString("pt-BR",{minimumFractionDigits:dec==null?1:dec,maximumFractionDigits:dec==null?1:dec})); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function produto(id){ return S.produtos.find(p=>p.id===id); }
+function carregar(){
+  try{ const bruto = localStorage.getItem(CHAVE); if(bruto){ const dados = JSON.parse(bruto);
+    if(dados && dados.versao===1){ S = Object.assign(estadoInicial(), dados);
+      // produtos novos da tabela entram sem apagar os guardados
+      for(const p of PRODUTOS_BASE) if(!S.produtos.find(x=>x.id===p.id)) S.produtos.push(JSON.parse(JSON.stringify(p)));
+    } } }catch(e){}
+}
+function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){ alert("Não consegui salvar no aparelho. Confira o espaço livre."); } }
+function inventario(data, criar){
+  let inv = S.inventarios.find(i=>i.data===data);
+  if(!inv && criar){ inv = {id:"inv-"+data, data, status:"aberto", bancas:[]}; S.inventarios.push(inv); salvar(); }
+  return inv;
+}
+function ir(novaTela){ tela=novaTela; render(); window.scrollTo(0,0); }
+function avisar(tipo,texto){ mensagem={tipo,texto}; }
+
+const MENU = [["inicio","⌂","Início"],["base","⚖️","Base de kg"],["treinos","🎓","Treinos"],["backup","⬇️","Backup"],["ajuda","🧭","Ajuda"]];
+function renderMenu(){
+  const ativo = {inventario:"inicio",banca:"inicio",scanner:"inicio"}[tela]||tela;
+  document.getElementById("menu").innerHTML = MENU.map(m=>
+    `<button class="${ativo===m[0]?"ativo":""}" onclick="ir('${m[0]}')"><span class="mi">${m[1]}</span>${m[2]}</button>`).join("");
+}
+function campoProduto(prefixo, selecionado){
+  const opcoes = S.produtos.slice().sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"))
+    .map(p=>`<option value="${p.id}" ${p.id===selecionado?"selected":""}>${esc(p.nome)}</option>`).join("");
+  return `<label for="${prefixo}-busca">Produto</label>
+    <input id="${prefixo}-busca" type="search" placeholder="Buscar produto..." oninput="filtrarProdutos('${prefixo}')">
+    <select id="${prefixo}-produto" style="margin-top:8px" onchange="aoMudarProduto&&aoMudarProduto()">${opcoes}</select>`;
+}
+function filtrarProdutos(prefixo){
+  const termo = document.getElementById(prefixo+"-busca").value.toLowerCase();
+  const sel = document.getElementById(prefixo+"-produto");
+  const atual = sel.value;
+  sel.innerHTML = S.produtos.filter(p=>p.nome.toLowerCase().includes(termo))
+    .sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"))
+    .map(p=>`<option value="${p.id}" ${p.id===atual?"selected":""}>${esc(p.nome)}</option>`).join("");
+  if(!sel.value && sel.options.length) sel.selectedIndex=0;
+  if(window.aoMudarProduto) aoMudarProduto();
+}
+function escolhasEstado(prefixo, atual){
+  return `<label>Como está a banca</label><div class="escolhas" id="${prefixo}-estados">`+
+    ESTADOS.map(e=>`<button type="button" class="escolha ${e===atual?"ativa":""}" data-estado="${esc(e)}" onclick="escolherEstado('${prefixo}',this)">${esc(e)}</button>`).join("")+`</div>`;
+}
+function escolherEstado(prefixo, btn){
+  document.querySelectorAll("#"+prefixo+"-estados .escolha").forEach(b=>b.classList.toggle("ativa",b===btn));
+  if(window.aoMudarProduto) aoMudarProduto();
+}
+function estadoEscolhido(prefixo){
+  const b = document.querySelector("#"+prefixo+"-estados .escolha.ativa");
+  return b ? b.dataset.estado : ESTADOS[0];
+}
+function seloOrigem(b){
+  const rotulo = {manual:"manual",scan:"scan",foto:"foto (estimativa)"}[b.origem]||b.origem;
+  let s = `<span class="selo tabela">${rotulo}</span>`;
+  if(b.origem==="scan" && b.scan && b.scan.coveragePct!=null && b.scan.coveragePct<80) s += ` <span class="selo estimado">estimado</span>`;
+  return s;
+}
+function malhaHTML(malha){
+  if(!malha || !malha.length) return "";
+  const max = Math.max.apply(null, malha.concat([1]));
+  return `<p class="pequeno">Malha do scan guardada nesta banca (${malha.length} alturas, em cm):</p><div class="malha">`+
+    malha.map(h=>{ const t=Math.max(0,Math.min(1,h/max)); return `<i title="${fmt(h,0)} cm" style="background:rgb(${Math.round(220-150*t)},${Math.round(235-60*t)},${Math.round(215-170*t)})"></i>`; }).join("")+`</div>`;
+}
+
+function telaInicio(){
+  const inv = inventario(hojeISO(), false);
+  const t = totaisInventario(inv);
+  const status = inv ? inv.status : "aberto";
+  const listaInv = S.inventarios.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(i=>{
+    const ti = totaisInventario(i);
+    return `<button class="item" onclick="abrirInventario('${i.data}')"><div class="info"><b>${dataBR(i.data)}</b>
+      <small>${ti.bancas} banca(s) · ${i.status}</small></div><span class="kg">${fmt(ti.kg)} kg</span></button>`;
+  }).join("") || `<p class="sub">Nenhum inventário ainda. Toque em "Abrir inventário de hoje" para começar.</p>`;
+  const listaTreinos = S.treinos.slice().sort((a,b)=>b.criadoEm-a.criadoEm).slice(0,5).map(tr=>{
+    const p = produto(tr.produtoId);
+    return `<div class="item"><div class="info"><b>${esc(p?p.nome:tr.produtoId)}</b>
+      <small>${tr.tipo==="antes-depois"?"Antes/depois":"Treino por caixas"} · ${esc(tr.estado)} · ${new Date(tr.criadoEm).toLocaleDateString("pt-BR")}</small></div>
+      <span class="kg">${fmt(tr.densidade,0)} kg/m³</span></div>`;
+  }).join("") || `<p class="sub">Nenhum treinamento ainda. Treine com caixas de peso conhecido para a base aprender.</p>`;
+  return `
+  <section class="cartao verde">
+    <div>📅 ${dataBR(hojeISO())} <span class="selo ${status}" style="float:right">${status}</span></div>
+    <h2>Balanço do dia</h2>
+    <p class="sub">Escaneie cada banca, verifique o volume e feche o inventário por dados. Nada aqui vira estoque nem pedido.</p>
+    <div class="grade3">
+      <div class="numero"><b>${t.bancas}</b><span>Bancas</span></div>
+      <div class="numero"><b>${fmt(t.kg)}</b><span>Kg</span></div>
+      <div class="numero"><b>${fmt(t.perda)}</b><span>Perda (kg)</span></div>
+    </div>
+    <button class="btn laranja" onclick="abrirInventario('${hojeISO()}')">Abrir inventário de hoje ↗</button>
+  </section>
+  <div class="grade2">
+    <button class="atalho destaque" onclick="treinoModo='direto';ir('treinos')"><span class="icone">📦</span><b>Treino por caixas</b><span>Peso real por caixa</span></button>
+    <button class="atalho" onclick="treinoModo='antes-depois';ir('treinos')"><span class="icone">🔀</span><b>Antes / depois</b><span>Abastecimento</span></button>
+    <button class="atalho" onclick="ir('base')"><span class="icone">⚖️</span><b>Base de kg</b><span>Densidade aprendida</span></button>
+    <button class="atalho" onclick="ir('scanner')"><span class="icone">⌗</span><b>Scanner da banca</b><span>Importar scan ou foto</span></button>
+  </div>
+  <h3 style="letter-spacing:.12em;color:var(--suave);margin:22px 0 10px">INVENTÁRIOS POR DATA</h3>
+  ${listaInv}
+  <h3 style="letter-spacing:.12em;color:var(--suave);margin:22px 0 10px">TREINAMENTOS</h3>
+  ${listaTreinos}`;
+}
+function abrirInventario(data){ dataAtual=data; inventario(data,true); ir("inventario"); }
+
+function telaInventario(){
+  const inv = inventario(dataAtual, true);
+  const t = totaisInventario(inv);
+  const fechado = inv.status==="fechado";
+  const bancas = inv.bancas.map(b=>{
+    const p = produto(b.produtoId);
+    return `<button class="item" onclick="editarBanca('${b.id}')"><div class="info">
+      <b>${esc(p?p.nome:b.produtoId)}</b> ${seloOrigem(b)}
+      <small>${esc(b.nome)} · ${esc(b.estado)} · volume ${fmt(b.volume,3)} m³ × ${fmt(b.densidade,0)} kg/m³ (${esc(b.densidadeFonte)})${b.perdaKg?` · perda ${fmt(b.perdaKg)} kg`:""}</small></div>
+      <span class="kg">${fmt(b.kg)} kg</span></button>`;
+  }).join("") || `<div class="cartao"><h3>Bancas deste inventário</h3><p class="sub">Nenhuma banca ainda.</p>
+    <p>Comece pelo cálculo manual (comprimento × largura × altura × ocupação), importe um scan do scanner ou use a reserva por foto.</p></div>`;
+  return `
+  <button class="voltar" onclick="ir('inicio')">‹ Início</button>
+  <h2 class="titulo">Inventário ${dataBR(dataAtual)} <span class="selo ${inv.status}">${inv.status}</span></h2>
+  <p class="sub">Bancas independentes: cada leitura tem seu próprio registro. O mesmo produto pode aparecer em várias bancas.</p>
+  <div class="grade2">
+    <div class="numero"><b>${t.bancas}</b><span>Bancas</span></div>
+    <div class="numero"><b>${fmt(t.kg)} kg</b><span>Kg</span></div>
+    <div class="numero"><b>${fmt(t.perda)} kg</b><span>Perda</span></div>
+    <div class="numero"><b>${t.embalagens}</b><span>Embalagens</span></div>
+  </div>
+  ${fechado?`<div class="aviso">Este inventário está fechado. Reabra para adicionar ou alterar bancas.</div>`:
+    `<button class="btn" onclick="novaBanca('manual')">+ Adicionar banco</button>
+     <div class="linha-botoes"><button class="btn claro" onclick="ir('scanner')">⌗ Scanner / foto</button>
+     <button class="btn claro" onclick="ir('treinos')">📦 Treinar</button></div>`}
+  <h3 style="margin:18px 0 10px">Bancas deste inventário <span class="selo">${t.bancas} banca(s)</span></h3>
+  ${bancas}
+  <section class="cartao">
+    <h3>Fechar o dia</h3>
+    <p class="sub">Exportar, copiar o espelho ou fechar o inventário.</p>
+    <div class="linha-botoes">
+      <button class="btn claro" onclick="baixarCSV()">⬇ CSV</button>
+      <button class="btn claro" onclick="copiarEspelho()">⧉ Espelho</button>
+    </div>
+    ${fechado?`<button class="btn" onclick="mudarStatus('aberto')">Reabrir inventário</button>`
+             :`<button class="btn perigo" onclick="mudarStatus('fechado')">Fechar inventário</button>`}
+  </section>`;
+}
+function mudarStatus(status){
+  const inv = inventario(dataAtual,true);
+  if(status==="fechado" && !confirm("Fechar o inventário de "+dataBR(dataAtual)+"? Dá para reabrir depois.")) return;
+  inv.status=status; salvar(); render();
+}
+function baixarArquivo(nome, conteudo, tipo){
+  const url = URL.createObjectURL(new Blob([conteudo],{type:tipo||"text/plain;charset=utf-8"}));
+  const a = document.createElement("a"); a.href=url; a.download=nome; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function baixarCSV(){
+  const inv = inventario(dataAtual,true);
+  const linhas = [["data","banca","produto","estado","origem","volume_m3","densidade_kg_m3","fonte_densidade","kg","perda_kg","embalagens"]];
+  for(const b of inv.bancas){ const p=produto(b.produtoId);
+    linhas.push([dataAtual,b.nome,p?p.nome:b.produtoId,b.estado,b.origem,fmt(b.volume,3),fmt(b.densidade,0),b.densidadeFonte,fmt(b.kg),fmt(b.perdaKg||0),b.embalagens||0]); }
+  const t = totaisInventario(inv);
+  linhas.push(["TOTAL","","","","", "", "", "", fmt(t.kg), fmt(t.perda), t.embalagens]);
+  baixarArquivo("balanco-"+dataAtual+".csv", "\ufeff"+linhas.map(l=>l.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(";")).join("\r\n"), "text/csv;charset=utf-8");
+}
+function copiarEspelho(){
+  const inv = inventario(dataAtual,true); const t = totaisInventario(inv);
+  let texto = "Balanço "+dataBR(dataAtual)+" ("+inv.status+")\n";
+  for(const b of inv.bancas){ const p=produto(b.produtoId);
+    texto += "- "+(p?p.nome:b.produtoId)+" ("+b.nome+", "+b.estado+"): "+fmt(b.kg)+" kg";
+    if(b.perdaKg) texto += " · perda "+fmt(b.perdaKg)+" kg";
+    texto += "\n"; }
+  texto += "Total: "+t.bancas+" banca(s) · "+fmt(t.kg)+" kg · perda "+fmt(t.perda)+" kg · "+t.embalagens+" embalagem(ns)";
+  const feito = ()=>{ avisar("ok","Espelho copiado. É só colar onde quiser."); render(); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(feito,()=>copiarManual(texto,feito));
+  else copiarManual(texto,feito);
+}
+function copiarManual(texto,feito){
+  const ta=document.createElement("textarea"); ta.value=texto; document.body.appendChild(ta);
+  ta.select(); try{document.execCommand("copy"); feito();}catch(e){ prompt("Copie o espelho:",texto); }
+  ta.remove();
+}
+
+function novaBanca(origem){ bancaEditando=null; origemBanca=origem||"manual"; ir("banca"); }
+function editarBanca(id){
+  const inv = inventario(dataAtual,true);
+  const b = inv.bancas.find(x=>x.id===id); if(!b) return;
+  bancaEditando=id; origemBanca=b.origem; ir("banca");
+}
+function bancaAtual(){
+  if(!bancaEditando) return null;
+  return inventario(dataAtual,true).bancas.find(x=>x.id===bancaEditando)||null;
+}
+function telaBanca(){
+  const b = bancaAtual();
+  const inv = inventario(dataAtual,true);
+  const scan = origemBanca==="scan" ? (b?b.scan:scanPendente) : null;
+  const prodSel = b?b.produtoId:(S.produtos.find(p=>p.id==="tomate")?"tomate":S.produtos[0].id);
+  const estadoSel = b?b.estado:ESTADOS[0];
+  const nome = b?b.nome:("Banco "+(inv.bancas.length+1));
+  const cabecalho = origemBanca==="scan" ? "Nova banca a partir do scan" : (b?"Editar banca":"Nova banca");
+  let blocoScan = "";
+  if(origemBanca==="scan" && scan){
+    blocoScan = `<section class="cartao"><h3>Leitura do scanner ${scan.coveragePct!=null&&scan.coveragePct<80?'<span class="selo estimado">estimado</span>':""}</h3>
+      <div class="conta">Volume: <b>${fmt(scan.volumeM3,3)} m³</b><br>
+      ${scan.avgHeightM!=null?`Altura média: ${fmt(scan.avgHeightM,2)} m<br>`:""}
+      ${scan.peakM!=null?`Pico: ${fmt(scan.peakM,2)} m<br>`:""}
+      ${scan.coveragePct!=null?`Cobertura da leitura: ${fmt(scan.coveragePct,0)}%${scan.coveragePct<80?" — abaixo de 80%, trate como estimativa":""}<br>`:""}
+      ${scan.baseComprimentoM?`Base: ${fmt(scan.baseComprimentoM,2)} × ${fmt(scan.baseLarguraM,2)} m<br>`:""}
+      </div>${malhaHTML(scan.mesh16x16)}</section>`;
+  }
+  let medidas = "";
+  if(origemBanca==="manual"){
+    medidas = `<section class="cartao"><h3>Medidas da banca</h3>
+      <p class="pequeno">Volume = comprimento × largura × altura do monte × ocupação.</p>
+      <div class="campos2">
+        <div><label for="b-comp">Comprimento (m)</label><input id="b-comp" inputmode="decimal" value="${b?fmt(b.comprimento,2):"0,92"}" oninput="atualizarContaBanca()"></div>
+        <div><label for="b-larg">Largura (m)</label><input id="b-larg" inputmode="decimal" value="${b?fmt(b.largura,2):"0,92"}" oninput="atualizarContaBanca()"></div>
+        <div><label for="b-alt">Altura do monte (m)</label><input id="b-alt" inputmode="decimal" value="${b?fmt(b.altura,2):"0,20"}" oninput="atualizarContaBanca()"></div>
+        <div><label>Área</label><input id="b-area" readonly value=""></div>
+      </div>
+      <label>Ocupação da banca</label>
+      <div class="escolhas quatro" id="b-ocupacoes">${[25,50,75,100].map(o=>
+        `<button type="button" class="escolha ${(b?b.ocupacao:100)===o?"ativa":""}" data-ocupacao="${o}" onclick="escolherOcupacao(this)">${o}%</button>`).join("")}</div>
+      <div class="aviso">Cálculo manual é estimativa pela altura e ocupação que você indicou — não mede o relevo como o scanner.</div>
+    </section>`;
+  } else {
+    medidas = `<section class="cartao"><h3>Volume ${origemBanca==="foto"?"estimado pela foto":"do scan"}</h3>
+      <label for="b-volume">Volume (m³)</label>
+      <input id="b-volume" inputmode="decimal" value="${fmt(b?b.volume:(scan?scan.volumeM3:0),3)}" oninput="atualizarContaBanca()">
+      ${origemBanca==="foto"?'<div class="aviso">Reserva por foto: estimativa, não é scanner AR.</div>':""}
+    </section>`;
+  }
+  return `
+  <button class="voltar" onclick="cancelarBanca()">‹ Inventário ${dataBR(dataAtual)}</button>
+  <h2 class="titulo">${cabecalho} <span class="selo">volume × densidade</span></h2>
+  <p class="sub">Inventário de ${dataBR(dataAtual)}</p>
+  ${blocoScan}
+  <section class="cartao"><h3>Produto e banco</h3>
+    ${campoProduto("b", prodSel)}
+    <div class="campos2">
+      <div><label for="b-nome">Nome da banca no dia</label><input id="b-nome" value="${esc(nome)}"></div>
+      <div><label for="b-perda">Perda retirada (kg)</label><input id="b-perda" inputmode="decimal" value="${b&&b.perdaKg?fmt(b.perdaKg):""}" placeholder="0,0"></div>
+      <div><label for="b-emb">Embalagens (qtd)</label><input id="b-emb" inputmode="numeric" value="${b&&b.embalagens?b.embalagens:""}" placeholder="0"></div>
+    </div>
+    ${escolhasEstado("b", estadoSel)}
+  </section>
+  ${medidas}
+  <section class="cartao"><h3>Conta</h3><div class="conta" id="b-conta"></div>
+    <button class="btn" onclick="salvarBanca()">💾 Salvar banco</button>
+    <button class="btn claro" onclick="cancelarBanca()">Cancelar</button>
+    ${b?`<button class="btn perigo" onclick="excluirBanca()">Excluir esta banca</button>`:""}
+  </section>`;
+}
+function escolherOcupacao(btn){
+  document.querySelectorAll("#b-ocupacoes .escolha").forEach(x=>x.classList.toggle("ativa",x===btn));
+  atualizarContaBanca();
+}
+function ocupacaoEscolhida(){
+  const b=document.querySelector("#b-ocupacoes .escolha.ativa");
+  return b?parseInt(b.dataset.ocupacao,10):100;
+}
+function volumeFormularioBanca(){
+  if(origemBanca==="manual"){
+    const c=numero(document.getElementById("b-comp").value), l=numero(document.getElementById("b-larg").value),
+          a=numero(document.getElementById("b-alt").value);
+    const areaEl=document.getElementById("b-area");
+    if(areaEl) areaEl.value = isFinite(c*l)?fmt(c*l,2)+" m²":"";
+    return volumeManual(c,l,a,ocupacaoEscolhida());
+  }
+  return numero(document.getElementById("b-volume").value);
+}
+function atualizarContaBanca(){
+  const el=document.getElementById("b-conta"); if(!el) return;
+  const produtoId=document.getElementById("b-produto").value;
+  const estado=estadoEscolhido("b");
+  const d=densidadeEfetiva(S,produtoId,estado);
+  const volume=volumeFormularioBanca();
+  el.innerHTML = `Volume: <b>${fmt(volume,3)} m³</b><br>
+    Densidade: ${fmt(d.densidade,0)} kg/m³ <span class="selo ${d.fonte==="tabela"?"tabela":"aprendida"}">${esc(d.fonte)}</span>${d.exemplos?` (${d.exemplos} exemplo(s))`:""}<br>
+    Kg estimado: <b>${fmt(kgDe(volume,d.densidade))} kg</b>`;
+}
+function limparParametrosUrl(){
+  try{ history.replaceState(null,"",location.pathname); }catch(e){}
+}
+function cancelarBanca(){
+  if(origemBanca==="scan" && !bancaEditando){ scanPendente=null; limparParametrosUrl(); }
+  bancaEditando=null; ir("inventario");
+}
+function salvarBanca(){
+  const inv=inventario(dataAtual,true);
+  if(inv.status==="fechado"){ alert("Este inventário está fechado. Reabra para salvar."); return; }
+  const produtoId=document.getElementById("b-produto").value;
+  const estado=estadoEscolhido("b");
+  const volume=volumeFormularioBanca();
+  if(!produtoId){ alert("Escolha o produto."); return; }
+  if(!isFinite(volume)||volume<=0){ alert("Confira as medidas: o volume precisa ser maior que zero."); return; }
+  const d=densidadeEfetiva(S,produtoId,estado);
+  const existente=bancaAtual();
+  const banca = existente || {id:novoId("banca"), criadoEm:Date.now()};
+  Object.assign(banca,{
+    nome:document.getElementById("b-nome").value.trim()||"Banco",
+    produtoId, estado, origem:origemBanca,
+    volume, densidade:d.densidade, densidadeFonte:d.fonte, kg:kgDe(volume,d.densidade),
+    perdaKg:numero(document.getElementById("b-perda").value)||0,
+    embalagens:parseInt(document.getElementById("b-emb").value,10)||0,
+    atualizadoEm:Date.now()
+  });
+  if(origemBanca==="manual"){
+    banca.comprimento=numero(document.getElementById("b-comp").value);
+    banca.largura=numero(document.getElementById("b-larg").value);
+    banca.altura=numero(document.getElementById("b-alt").value);
+    banca.ocupacao=ocupacaoEscolhida();
+  }
+  if(origemBanca==="scan" && scanPendente) banca.scan=scanPendente;
+  if(!existente) inv.bancas.push(banca);
+  salvar();
+  scanPendente=null; bancaEditando=null; limparParametrosUrl();
+  avisar("ok","Banca salva: "+fmt(banca.kg)+" kg.");
+  ir("inventario");
+}
+function excluirBanca(){
+  const inv=inventario(dataAtual,true); const b=bancaAtual(); if(!b) return;
+  if(!confirm("Excluir a banca \""+b.nome+"\" deste inventário?")) return;
+  inv.bancas=inv.bancas.filter(x=>x.id!==b.id); salvar(); bancaEditando=null;
+  avisar("ok","Banca excluída."); ir("inventario");
+}
+
+/* ===== Scanner: importar scan + reserva por foto ===== */
+function telaScanner(){
+  const inv=inventario(hojeISO(),true);
+  return `
+  <button class="voltar" onclick="ir('inicio')">‹ Início</button>
+  <h2 class="titulo">Scanner da banca</h2>
+  <p class="sub">O scanner AR do celular pode abrir este aplicativo já com a leitura no link. Aqui você também cola o código do scan, escolhe o arquivo ou usa a reserva por foto. A banca entra no inventário de hoje (${dataBR(hojeISO())}).</p>
+  <section class="cartao"><h3>1. Importar scan</h3>
+    <p class="pequeno">Cole o JSON do scan ou selecione o arquivo. Formato: {"volumeM3":0.138,"avgHeightM":0.17,"peakM":0.27,"coveragePct":93,"mesh16x16":[...]}</p>
+    <textarea id="scan-json" placeholder='{"volumeM3":0.138,"avgHeightM":0.17,"peakM":0.27,"coveragePct":93}'></textarea>
+    <div class="linha-botoes">
+      <button class="btn claro" onclick="document.getElementById('scan-arquivo').click()">⬆ Selecionar arquivo</button>
+      <button class="btn" onclick="lerScanColado()">⌗ Ler scan</button>
+    </div>
+    <input id="scan-arquivo" type="file" accept=".json,application/json,text/plain" hidden onchange="lerScanArquivo(this)">
+    <div id="scan-resultado"></div>
+  </section>
+  <section class="cartao"><h3>2. Reserva por foto (estimativa) <span class="selo estimado">reserva</span></h3>
+    <p>Marque os 4 cantos da cuba tocando na foto e depois toque nos pontos altos da pilha. <b>Não é scanner AR</b> — é uma estimativa pela altura e ocupação que você informar. A foto fica só nesta tela: não é salva nem entra no backup.</p>
+    <div class="campos2">
+      <div><label for="f-comp">Comprimento (m)</label><input id="f-comp" inputmode="decimal" value="0,92" oninput="atualizarFoto()"></div>
+      <div><label for="f-larg">Largura (m)</label><input id="f-larg" inputmode="decimal" value="0,92" oninput="atualizarFoto()"></div>
+      <div><label>Área</label><input id="f-area" readonly></div>
+      <div><label for="f-alt">Altura do monte (m)</label><input id="f-alt" inputmode="decimal" value="0,20" oninput="atualizarFoto()"></div>
+    </div>
+    <label>Ocupação da banca</label>
+    <div class="escolhas quatro" id="f-ocupacoes">${[25,50,75,100].map(o=>
+      `<button type="button" class="escolha ${o===100?"ativa":""}" data-ocupacao="${o}" onclick="escolherOcupacaoFoto(this)">${o}%</button>`).join("")}</div>
+    <div class="foto-caixa" id="foto-caixa" style="margin-top:14px">
+      ${fotoURL?`<img id="foto-img" src="${fotoURL}" alt="Foto da banca" onclick="marcarPontoFoto(event)">`
+               :`<div style="padding:34px 16px"><div style="font-size:40px">📷</div><b>Tirar ou escolher foto da banca</b>
+                 <p class="pequeno">A foto fica só no aparelho nesta tela e não é salva no backup.</p></div>`}
+      <div id="foto-pontos"></div>
+    </div>
+    <button class="btn claro" onclick="document.getElementById('foto-arquivo').click()">📷 Tirar ou escolher foto</button>
+    <input id="foto-arquivo" type="file" accept="image/*" capture="environment" hidden onchange="carregarFoto(this)">
+    <div class="linha-botoes">
+      <button class="btn claro" onclick="desfazerPontoFoto()">Desfazer ponto</button>
+      <button class="btn claro" onclick="limparPontosFoto()">Limpar pontos</button>
+    </div>
+    <p class="pequeno" id="foto-status"></p>
+    ${campoProduto("f","tomate")}
+    ${escolhasEstado("f",ESTADOS[0])}
+    <label for="f-nome">Nome da banca no dia</label>
+    <input id="f-nome" value="Banco ${inv.bancas.length+1}">
+    <div class="conta" id="f-conta"></div>
+    <button class="btn" onclick="salvarBancaFoto()">Salvar banca pela foto</button>
+  </section>`;
+}
+function mostrarScan(scan){
+  scanPendente=scan;
+  dataAtual=hojeISO(); inventario(dataAtual,true);
+  bancaEditando=null; origemBanca="scan"; ir("banca");
+}
+function lerScanColado(){
+  const texto=document.getElementById("scan-json").value.trim();
+  const caixa=document.getElementById("scan-resultado");
+  if(!texto){ caixa.innerHTML='<div class="erro">Cole o JSON do scan ou selecione o arquivo.</div>'; return; }
+  let obj; try{ obj=JSON.parse(texto); }catch(e){ caixa.innerHTML='<div class="erro">Esse texto não é um JSON válido. Confira se colou o código inteiro do scan.</div>'; return; }
+  const r=validarScan(obj);
+  if(r.erro){ caixa.innerHTML='<div class="erro">'+esc(r.erro)+'</div>'; return; }
+  mostrarScan(r.scan);
+}
+function lerScanArquivo(input){
+  const arquivo=input.files&&input.files[0]; if(!arquivo) return;
+  arquivo.text().then(texto=>{ document.getElementById("scan-json").value=texto; lerScanColado(); });
+}
+function escolherOcupacaoFoto(btn){
+  document.querySelectorAll("#f-ocupacoes .escolha").forEach(x=>x.classList.toggle("ativa",x===btn));
+  atualizarFoto();
+}
+function ocupacaoFoto(){
+  const b=document.querySelector("#f-ocupacoes .escolha.ativa");
+  return b?parseInt(b.dataset.ocupacao,10):100;
+}
+function carregarFoto(input){
+  const arquivo=input.files&&input.files[0]; if(!arquivo) return;
+  if(fotoURL) URL.revokeObjectURL(fotoURL);
+  fotoURL=URL.createObjectURL(arquivo); fotoPontos=[]; render();
+}
+function marcarPontoFoto(ev){
+  const img=document.getElementById("foto-img"); const r=img.getBoundingClientRect();
+  const x=(ev.clientX-r.left)/r.width, y=(ev.clientY-r.top)/r.height;
+  if(x<0||x>1||y<0||y>1) return;
+  fotoPontos.push({x,y,tipo:fotoPontos.length<4?"canto":"alto"});
+  desenharPontosFoto();
+}
+function desenharPontosFoto(){
+  const caixa=document.getElementById("foto-pontos"); if(!caixa) return;
+  caixa.innerHTML=fotoPontos.map((p,i)=>
+    `<span class="ponto ${p.tipo==="alto"?"alto":""}" style="left:${p.x*100}%;top:${p.y*100}%">${i+1}</span>`).join("");
+  atualizarFoto();
+}
+function desfazerPontoFoto(){ fotoPontos.pop(); desenharPontosFoto(); }
+function limparPontosFoto(){ fotoPontos=[]; desenharPontosFoto(); }
+function volumeFoto(){
+  return volumeManual(numero(document.getElementById("f-comp").value),
+                      numero(document.getElementById("f-larg").value),
+                      numero(document.getElementById("f-alt").value), ocupacaoFoto());
+}
+function atualizarFoto(){
+  const area=document.getElementById("f-area"); if(!area) return;
+  const c=numero(document.getElementById("f-comp").value), l=numero(document.getElementById("f-larg").value);
+  area.value=isFinite(c*l)?fmt(c*l,2)+" m²":"";
+  const cantos=fotoPontos.filter(p=>p.tipo==="canto").length;
+  const altos=fotoPontos.filter(p=>p.tipo==="alto").length;
+  document.getElementById("foto-status").textContent =
+    cantos<4 ? "Toque nos 4 cantos da cuba na foto ("+cantos+"/4)."
+             : "Cantos marcados. Toque nos pontos altos da pilha ("+altos+" marcado(s)).";
+  const produtoId=document.getElementById("f-produto").value;
+  const d=densidadeEfetiva(S,produtoId,estadoEscolhido("f"));
+  const volume=volumeFoto();
+  document.getElementById("f-conta").innerHTML =
+    `Volume estimado: <b>${fmt(volume,3)} m³</b><br>Densidade: ${fmt(d.densidade,0)} kg/m³ (${esc(d.fonte)})<br>Kg estimado: <b>${fmt(kgDe(volume,d.densidade))} kg</b>`;
+}
+function salvarBancaFoto(){
+  const inv=inventario(hojeISO(),true);
+  if(inv.status==="fechado"){ alert("O inventário de hoje está fechado. Reabra para salvar."); return; }
+  if(fotoPontos.filter(p=>p.tipo==="canto").length<4){ alert("Marque os 4 cantos da cuba na foto antes de salvar."); return; }
+  const volume=volumeFoto();
+  if(!isFinite(volume)||volume<=0){ alert("Confira as medidas da banca."); return; }
+  const produtoId=document.getElementById("f-produto").value;
+  const estado=estadoEscolhido("f");
+  const d=densidadeEfetiva(S,produtoId,estado);
+  inv.bancas.push({id:novoId("banca"), criadoEm:Date.now(), atualizadoEm:Date.now(),
+    nome:document.getElementById("f-nome").value.trim()||"Banco",
+    produtoId, estado, origem:"foto", volume, densidade:d.densidade, densidadeFonte:d.fonte,
+    kg:kgDe(volume,d.densidade), perdaKg:0, embalagens:0,
+    comprimento:numero(document.getElementById("f-comp").value),
+    largura:numero(document.getElementById("f-larg").value),
+    altura:numero(document.getElementById("f-alt").value), ocupacao:ocupacaoFoto(),
+    fotoPontos:fotoPontos.slice()});
+  salvar(); fotoPontos=[]; dataAtual=hojeISO();
+  avisar("ok","Banca salva pela foto (estimativa). A foto em si não foi guardada.");
+  ir("inventario");
+}
+
+/* ===== Treinamento: centro do aprendizado =====
+   Volume e peso real entram por qualquer caminho, cada entrada opcional
+   e combinável; o exemplo guarda tudo que foi informado. */
+let treinoModo = "direto";        // direto | antes-depois | sessao
+let treinoFonteVolume = "scan";   // scan | manual | foto | digitado
+let treinoScan = null;            // scan lido para o volume (ou volume depois)
+let treinoScanAntes = null;
+let treinoFotoURL = null, treinoFotoPontos = [];
+let sessaoTreino = null;          // {produtoId, estado, volumeAtual, scanAtual, passos:[]}
+let sessaoResumo = null;
+
+function telaTreinos(){
+  const prodSel = (sessaoTreino&&sessaoTreino.produtoId) || "tomate";
+  return `
+  <h2 class="titulo">Treinamento</h2>
+  <p class="sub">É aqui que o aplicativo aprende o kg de verdade de cada produto. Informe o volume por qualquer caminho e o peso real por qualquer caminho — cada entrada é opcional e combinável. A conta aparece antes de guardar.</p>
+  <section class="cartao">
+    ${campoProduto("t", prodSel)}
+    <p class="pequeno" id="t-familia"></p>
+    ${escolhasEstado("t", sessaoTreino?sessaoTreino.estado:ESTADOS[0])}
+    <div id="t-aprendida"></div>
+  </section>
+  <section class="cartao"><h3>Como vai treinar?</h3>
+    <div class="escolhas" id="t-modos">
+      <button type="button" class="escolha ${treinoModo==="direto"?"ativa":""}" onclick="mudarTreinoModo('direto')">Exemplo direto</button>
+      <button type="button" class="escolha ${treinoModo==="antes-depois"?"ativa":""}" onclick="mudarTreinoModo('antes-depois')">Antes / depois</button>
+      <button type="button" class="escolha ${treinoModo==="sessao"?"ativa":""}" onclick="mudarTreinoModo('sessao')">Treino abastecendo</button>
+    </div>
+    <p class="pequeno">${treinoModo==="direto"?"Uma banca com volume medido e peso real conhecido: densidade = kg real ÷ volume."
+      :treinoModo==="antes-depois"?"Abasteceu a banca: densidade = kg que entrou ÷ (volume depois − volume antes)."
+      :"Sessão contínua: scan inicial e, a cada abastecimento, kg que entrou + novo scan. Cada passo vira um exemplo."}</p>
+  </section>
+  ${treinoModo==="sessao" ? blocoSessao() : blocoTreinoComum()}
+  <section class="cartao"><h3>Exemplos do produto</h3><div id="t-exemplos"></div></section>`;
+}
+function mudarTreinoModo(modo){ treinoModo=modo; render(); }
+function mudarFonteVolume(fonte){ treinoFonteVolume=fonte; render(); }
+
+function blocoVolumeTreino(){
+  const fontes = [["scan","⌗ Scan"],["manual","📐 Medidas"],["foto","📷 Foto"],["digitado","⌨ Volume direto"]];
+  let painel = "";
+  if(treinoFonteVolume==="scan"){
+    painel = `<p class="pequeno">Cole o JSON do scan, selecione o arquivo — ou escaneie e o scanner abre o aplicativo já com a leitura.</p>
+      <textarea id="t-scan-json" placeholder='{"volumeM3":0.138,"avgHeightM":0.17,"peakM":0.27,"coveragePct":93,"mesh16x16":[...]}'></textarea>
+      <div class="linha-botoes">
+        <button class="btn claro" onclick="document.getElementById('t-scan-arquivo').click()">⬆ Arquivo do scan</button>
+        <button class="btn claro" onclick="lerScanTreino()">Ler scan</button>
+      </div>
+      <input id="t-scan-arquivo" type="file" accept=".json,application/json,text/plain" hidden onchange="lerScanTreinoArquivo(this)">
+      <div id="t-scan-info">${treinoScan?infoScanHTML(treinoScan):""}</div>`;
+  } else if(treinoFonteVolume==="manual"){
+    painel = `<div class="campos2">
+      <div><label for="t-comp">Comprimento (m)</label><input id="t-comp" inputmode="decimal" value="0,92" oninput="atualizarTreino()"></div>
+      <div><label for="t-larg">Largura (m)</label><input id="t-larg" inputmode="decimal" value="0,92" oninput="atualizarTreino()"></div>
+      <div><label for="t-alt">Altura do monte (m)</label><input id="t-alt" inputmode="decimal" value="0,20" oninput="atualizarTreino()"></div>
+      <div><label>Área</label><input id="t-area" readonly></div></div>
+      <label>Ocupação</label><div class="escolhas quatro" id="t-ocupacoes">${[25,50,75,100].map(o=>
+        `<button type="button" class="escolha ${o===100?"ativa":""}" data-ocupacao="${o}" onclick="escolherOcupacaoTreino(this)">${o}%</button>`).join("")}</div>`;
+  } else if(treinoFonteVolume==="foto"){
+    painel = `<p class="pequeno">Reserva por foto (estimativa, não é scanner AR): marque os 4 cantos da cuba e os pontos altos. A foto não é salva.</p>
+      <div class="campos2">
+      <div><label for="t-fcomp">Comprimento (m)</label><input id="t-fcomp" inputmode="decimal" value="0,92" oninput="atualizarTreino()"></div>
+      <div><label for="t-flarg">Largura (m)</label><input id="t-flarg" inputmode="decimal" value="0,92" oninput="atualizarTreino()"></div>
+      <div><label for="t-falt">Altura do monte (m)</label><input id="t-falt" inputmode="decimal" value="0,20" oninput="atualizarTreino()"></div>
+      <div><label>Ocupação (%)</label><input id="t-focup" inputmode="numeric" value="100" oninput="atualizarTreino()"></div></div>
+      <div class="foto-caixa" style="margin-top:12px">
+        ${treinoFotoURL?`<img id="t-foto-img" src="${treinoFotoURL}" alt="Foto da banca" onclick="marcarPontoTreino(event)">`
+          :`<div style="padding:28px 16px"><div style="font-size:36px">📷</div><b>Tirar ou escolher foto</b></div>`}
+        <div id="t-foto-pontos"></div>
+      </div>
+      <button class="btn claro" onclick="document.getElementById('t-foto-arquivo').click()">📷 Tirar ou escolher foto</button>
+      <input id="t-foto-arquivo" type="file" accept="image/*" capture="environment" hidden onchange="carregarFotoTreino(this)">
+      <div class="linha-botoes"><button class="btn claro" onclick="treinoFotoPontos.pop();desenharPontosTreino()">Desfazer ponto</button>
+      <button class="btn claro" onclick="treinoFotoPontos=[];desenharPontosTreino()">Limpar pontos</button></div>
+      <p class="pequeno" id="t-foto-status"></p>`;
+  } else {
+    painel = `<label for="t-volume">Volume da banca (m³)</label>
+      <input id="t-volume" inputmode="decimal" placeholder="Ex.: 0,138" oninput="atualizarTreino()">`;
+  }
+  return `<section class="cartao"><h3>${treinoModo==="antes-depois"?"Volume depois":"Volume da banca"}</h3>
+    <div class="escolhas quatro">${fontes.map(f=>
+      `<button type="button" class="escolha ${treinoFonteVolume===f[0]?"ativa":""}" onclick="mudarFonteVolume('${f[0]}')">${f[1]}</button>`).join("")}</div>
+    <div style="margin-top:12px">${painel}</div></section>`;
+}
+function infoScanHTML(scan){
+  return `<div class="ok">Scan lido: volume <b>${fmt(scan.volumeM3,3)} m³</b>
+    ${scan.avgHeightM!=null?` · altura média ${fmt(scan.avgHeightM,2)} m`:""}
+    ${scan.peakM!=null?` · pico ${fmt(scan.peakM,2)} m`:""}
+    ${scan.coveragePct!=null?` · cobertura ${fmt(scan.coveragePct,0)}% ${scan.coveragePct<80?'<span class="selo estimado">estimado</span>':""}`:""}
+    ${scan.mesh16x16?` · malha ${scan.mesh16x16.length} alturas`:""}</div>${malhaHTML(scan.mesh16x16)}`;
+}
+function lerScanTreino(){
+  const texto=document.getElementById("t-scan-json").value.trim();
+  const caixa=document.getElementById("t-scan-info");
+  if(!texto){ caixa.innerHTML='<div class="erro">Cole o JSON do scan ou selecione o arquivo.</div>'; return; }
+  let obj; try{ obj=JSON.parse(texto); }catch(e){ caixa.innerHTML='<div class="erro">Esse texto não é um JSON válido.</div>'; return; }
+  const r=validarScan(obj);
+  if(r.erro){ caixa.innerHTML='<div class="erro">'+esc(r.erro)+'</div>'; return; }
+  treinoScan=r.scan; caixa.innerHTML=infoScanHTML(treinoScan); atualizarTreino();
+}
+function lerScanTreinoArquivo(input){
+  const a=input.files&&input.files[0]; if(!a) return;
+  a.text().then(t=>{ document.getElementById("t-scan-json").value=t; lerScanTreino(); });
+}
+function escolherOcupacaoTreino(btn){
+  document.querySelectorAll("#t-ocupacoes .escolha").forEach(x=>x.classList.toggle("ativa",x===btn));
+  atualizarTreino();
+}
+function carregarFotoTreino(input){
+  const a=input.files&&input.files[0]; if(!a) return;
+  if(treinoFotoURL) URL.revokeObjectURL(treinoFotoURL);
+  treinoFotoURL=URL.createObjectURL(a); treinoFotoPontos=[]; render();
+}
+function marcarPontoTreino(ev){
+  const img=document.getElementById("t-foto-img"); const r=img.getBoundingClientRect();
+  const x=(ev.clientX-r.left)/r.width, y=(ev.clientY-r.top)/r.height;
+  if(x<0||x>1||y<0||y>1) return;
+  treinoFotoPontos.push({x,y,tipo:treinoFotoPontos.length<4?"canto":"alto"});
+  desenharPontosTreino();
+}
+function desenharPontosTreino(){
+  const caixa=document.getElementById("t-foto-pontos"); if(!caixa) return;
+  caixa.innerHTML=treinoFotoPontos.map((p,i)=>
+    `<span class="ponto ${p.tipo==="alto"?"alto":""}" style="left:${p.x*100}%;top:${p.y*100}%">${i+1}</span>`).join("");
+  atualizarTreino();
+}
+function volumeTreino(){
+  if(treinoFonteVolume==="scan") return treinoScan?treinoScan.volumeM3:NaN;
+  if(treinoFonteVolume==="manual"){
+    const c=numero(document.getElementById("t-comp").value),l=numero(document.getElementById("t-larg").value),
+          a=numero(document.getElementById("t-alt").value);
+    const area=document.getElementById("t-area"); if(area) area.value=isFinite(c*l)?fmt(c*l,2)+" m²":"";
+    const oc=document.querySelector("#t-ocupacoes .escolha.ativa");
+    return volumeManual(c,l,a,oc?parseInt(oc.dataset.ocupacao,10):100);
+  }
+  if(treinoFonteVolume==="foto"){
+    return volumeManual(numero(document.getElementById("t-fcomp").value),
+                        numero(document.getElementById("t-flarg").value),
+                        numero(document.getElementById("t-falt").value),
+                        numero(document.getElementById("t-focup").value)||100);
+  }
+  const el=document.getElementById("t-volume");
+  return el?numero(el.value):NaN;
+}
+function blocoPesoTreino(titulo){
+  return `<section class="cartao"><h3>${titulo}</h3>
+    <p class="pequeno">Informe por caixas, pela balança, ou os dois somados — o que tiver.</p>
+    <div class="campos2">
+      <div><label for="t-caixas">Nº de caixas</label><input id="t-caixas" inputmode="decimal" placeholder="Ex.: 4" oninput="atualizarTreino()"></div>
+      <div><label for="t-kgcaixa">Kg líquido por caixa</label><input id="t-kgcaixa" inputmode="decimal" placeholder="Ex.: 20" oninput="atualizarTreino()"></div>
+      <div><label for="t-balanca">Peso na balança (kg)</label><input id="t-balanca" inputmode="decimal" placeholder="Ex.: 80,0" oninput="atualizarTreino()"></div>
+      ${treinoModo==="antes-depois"?`<div><label for="t-perda">Perda retirada (kg)</label><input id="t-perda" inputmode="decimal" placeholder="0,0" oninput="atualizarTreino()"></div>`:""}
+    </div></section>`;
+}
+function pesoTreino(){
+  const caixas=numero(document.getElementById("t-caixas").value)||0;
+  const kgCaixa=numero(document.getElementById("t-kgcaixa").value)||0;
+  const balanca=numero(document.getElementById("t-balanca").value)||0;
+  const origens=[];
+  if(caixas>0&&kgCaixa>0) origens.push("caixas");
+  if(balanca>0) origens.push("balança");
+  return {kg:caixas*kgCaixa+balanca, caixas, kgCaixa, balanca, origem:origens.join(" + ")||"—"};
+}
+function blocoTreinoComum(){
+  return `
+  ${treinoModo==="antes-depois"?`<section class="cartao"><h3>Volume antes</h3>
+    <label for="t-vol-antes">Volume antes de abastecer (m³)</label>
+    <input id="t-vol-antes" inputmode="decimal" placeholder="Ex.: 0,050" oninput="atualizarTreino()">
+    <p class="pequeno">Ou cole o JSON do scan de antes:</p>
+    <textarea id="t-scan-antes" placeholder='{"volumeM3":0.050,"coveragePct":90}'></textarea>
+    <button class="btn claro" onclick="lerScanAntes()">Ler scan de antes</button>
+    <div id="t-scan-antes-info">${treinoScanAntes?infoScanHTML(treinoScanAntes):""}</div></section>`:""}
+  ${blocoVolumeTreino()}
+  ${blocoPesoTreino(treinoModo==="antes-depois"?"Kg que entrou":"Peso real")}
+  <section class="cartao"><h3>Conta do exemplo</h3>
+    <div class="conta" id="t-conta"></div>
+    <div id="t-erro"></div>
+    <button class="btn laranja" onclick="guardarExemplo()">Calcular e guardar exemplo</button>
+  </section>`;
+}
+function lerScanAntes(){
+  const texto=document.getElementById("t-scan-antes").value.trim();
+  const caixa=document.getElementById("t-scan-antes-info");
+  if(!texto){ caixa.innerHTML='<div class="erro">Cole o JSON do scan de antes.</div>'; return; }
+  let obj; try{ obj=JSON.parse(texto); }catch(e){ caixa.innerHTML='<div class="erro">Esse texto não é um JSON válido.</div>'; return; }
+  const r=validarScan(obj);
+  if(r.erro){ caixa.innerHTML='<div class="erro">'+esc(r.erro)+'</div>'; return; }
+  treinoScanAntes=r.scan;
+  document.getElementById("t-vol-antes").value=fmt(r.scan.volumeM3,3);
+  caixa.innerHTML=infoScanHTML(treinoScanAntes); atualizarTreino();
+}
+function contaTreino(){
+  const volume=volumeTreino();
+  const peso=pesoTreino();
+  if(treinoModo==="antes-depois"){
+    const volAntes=numero(document.getElementById("t-vol-antes").value);
+    const perda=numero(document.getElementById("t-perda").value)||0;
+    const kgLiquido=peso.kg-perda;
+    const dif=volume-volAntes;
+    return {volume, volAntes, dif, kg:kgLiquido, kgEntrou:peso.kg, perda, peso,
+            densidade:(isFinite(dif)&&dif>0)?kgLiquido/dif:NaN};
+  }
+  return {volume, kg:peso.kg, peso, densidade:(isFinite(volume)&&volume>0)?peso.kg/volume:NaN};
+}
+function atualizarTreino(){
+  const familia=document.getElementById("t-familia");
+  if(!familia) return;
+  const produtoId=document.getElementById("t-produto").value;
+  const p=produto(produtoId);
+  familia.textContent=p?("Família: "+p.familia+" · tabela: "+fmt(p.densidadeTabela,0)+" kg/m³"):"";
+  const estado=estadoEscolhido("t");
+  const geral=densidadeEfetiva(S,produtoId,null);
+  const doEstado=densidadeEfetiva(S,produtoId,estado);
+  document.getElementById("t-aprendida").innerHTML=
+    `<div class="conta">Densidade atual de <b>${esc(p?p.nome:"")}</b>: <b>${fmt(geral.densidade,0)} kg/m³</b> (${esc(geral.fonte)}, ${geral.totalExemplos||0} exemplo(s))<br>
+     No estado "${esc(estado)}": <b>${fmt(doEstado.densidade,0)} kg/m³</b> (${esc(doEstado.fonte)}${doEstado.exemplos?", "+doEstado.exemplos+" exemplo(s)":""})</div>`;
+  const exemplos=S.exemplos.filter(e=>e.produtoId===produtoId).sort((a,b)=>b.criadoEm-a.criadoEm);
+  document.getElementById("t-exemplos").innerHTML = exemplos.length ? exemplos.map(e=>
+    `<div class="item"><div class="info"><b>${fmt(e.densidade,0)} kg/m³</b>
+      <small>${esc(e.estado)} · volume ${esc(e.origemVolume)}${e.coberturaPct!=null?" (cobertura "+fmt(e.coberturaPct,0)+"%)":""} · peso ${esc(e.origemPeso)} · ${fmt(e.kg)} kg ÷ ${fmt(e.volume,3)} m³ · ${new Date(e.criadoEm).toLocaleString("pt-BR")}</small></div>
+      <button class="btn claro" style="width:auto;margin:0;padding:10px 14px" onclick="excluirExemplo('${e.id}')">Excluir</button></div>`).join("")
+    : `<p class="sub">Nenhum exemplo deste produto ainda — a densidade vem da tabela.</p>`;
+  if(treinoFonteVolume==="foto"){
+    const st=document.getElementById("t-foto-status");
+    if(st){ const cantos=treinoFotoPontos.filter(x=>x.tipo==="canto").length;
+      st.textContent=cantos<4?("Toque nos 4 cantos da cuba ("+cantos+"/4)."):"Cantos marcados. Toque nos pontos altos."; }
+  }
+  const conta=document.getElementById("t-conta");
+  if(conta){
+    const c=contaTreino();
+    conta.innerHTML = treinoModo==="antes-depois"
+      ? `Volume antes: ${fmt(c.volAntes,3)} m³ → depois: ${fmt(c.volume,3)} m³ (diferença ${fmt(c.dif,3)} m³)<br>
+         Kg que entrou: ${fmt(c.kgEntrou)} kg${c.perda?` − perda retirada ${fmt(c.perda)} kg = <b>${fmt(c.kg)} kg</b>`:""}<br>
+         Densidade do exemplo: <b>${isFinite(c.densidade)?fmt(c.densidade,0)+" kg/m³":"—"}</b>`
+      : `Volume: <b>${fmt(c.volume,3)} m³</b> (${esc(treinoFonteVolume)})<br>
+         Peso real: <b>${fmt(c.kg)} kg</b> (${esc(c.peso.origem)})<br>
+         Densidade do exemplo: <b>${isFinite(c.densidade)?fmt(c.densidade,0)+" kg/m³":"—"}</b>`;
+  }
+  if(treinoModo==="sessao") atualizarSessao();
+}
+function guardarExemplo(){
+  const produtoId=document.getElementById("t-produto").value;
+  const estado=estadoEscolhido("t");
+  const c=contaTreino();
+  const caixaErro=document.getElementById("t-erro");
+  const falhar=msg=>{ caixaErro.innerHTML='<div class="erro">'+esc(msg)+'</div>'; };
+  if(!isFinite(c.volume)||c.volume<=0) return falhar("Falta o volume: informe o scan, as medidas, a foto ou o volume direto.");
+  if(treinoModo==="antes-depois"&&(!isFinite(c.dif)||c.dif<=0))
+    return falhar("O volume depois precisa ser maior que o volume antes. Confira as leituras.");
+  if(!isFinite(c.kg)||c.kg<=0) return falhar("Falta o peso real: informe caixas × kg líquido ou o peso na balança.");
+  if(!densidadeValida(c.densidade))
+    return falhar("Densidade de "+fmt(c.densidade,0)+" kg/m³ fora do possível para hortifruti (80 a 950). Algum número está errado — confira volume e peso. O exemplo não foi guardado.");
+  const cobertura = treinoFonteVolume==="scan"&&treinoScan?treinoScan.coveragePct:null;
+  const exemplo={id:novoId("ex"), criadoEm:Date.now(), produtoId, estado,
+    tipo:treinoModo, densidade:c.densidade, kg:c.kg,
+    volume:treinoModo==="antes-depois"?c.dif:c.volume,
+    volumeAntes:treinoModo==="antes-depois"?c.volAntes:null,
+    volumeDepois:treinoModo==="antes-depois"?c.volume:null,
+    perdaKg:c.perda||0, caixas:c.peso.caixas||0, kgCaixa:c.peso.kgCaixa||0, pesoBalanca:c.peso.balanca||0,
+    origemVolume:treinoFonteVolume, origemPeso:c.peso.origem,
+    coberturaPct:cobertura,
+    scan:treinoFonteVolume==="scan"?treinoScan:null,
+    scanAntes:treinoScanAntes||null,
+    fotoPontos:treinoFonteVolume==="foto"?treinoFotoPontos.slice():null,
+    pesoQualidade:pesoQualidade(treinoFonteVolume,cobertura)};
+  S.exemplos.push(exemplo);
+  S.treinos.push({id:novoId("tr"), criadoEm:Date.now(), produtoId, estado, tipo:treinoModo,
+    densidade:c.densidade, exemploId:exemplo.id});
+  salvar();
+  const d=densidadeEfetiva(S,produtoId,estado);
+  avisar("ok","Exemplo guardado: "+fmt(c.densidade,0)+" kg/m³. Densidade atual do produto neste estado: "+fmt(d.densidade,0)+" kg/m³ ("+d.fonte+").");
+  treinoScan=null; treinoScanAntes=null; render();
+}
+function excluirExemplo(id){
+  const e=S.exemplos.find(x=>x.id===id); if(!e) return;
+  if(!confirm("Excluir este exemplo de "+fmt(e.densidade,0)+" kg/m³? A densidade volta a ser calculada sem ele.")) return;
+  S.exemplos=S.exemplos.filter(x=>x.id!==id);
+  S.treinos=S.treinos.filter(t=>t.exemploId!==id);
+  salvar(); avisar("ok","Exemplo excluído."); render();
+}
+
+/* ===== Sessão "treino abastecendo" ===== */
+function blocoSessao(){
+  if(sessaoResumo){
+    return `<section class="cartao"><h3>Resumo da sessão</h3>
+      ${sessaoResumo.map((p,i)=>`<div class="item"><div class="info"><b>Passo ${i+1}: ${fmt(p.densidade,0)} kg/m³</b>
+        <small>entrou ${fmt(p.kg)} kg · volume ${fmt(p.volumeAntes,3)} → ${fmt(p.volumeDepois,3)} m³</small></div></div>`).join("")}
+      <button class="btn" onclick="sessaoResumo=null;render()">Nova sessão</button></section>`;
+  }
+  if(!sessaoTreino){
+    return `${blocoVolumeTreino()}
+    <section class="cartao"><h3>Começar a sessão</h3>
+      <p class="pequeno">Informe acima o volume inicial da banca (scan, medidas, foto ou direto), confira produto e estado, e comece. Depois é só repetir: kg que entrou + novo volume.</p>
+      <div class="conta" id="t-conta"></div><div id="t-erro"></div>
+      <button class="btn laranja" onclick="iniciarSessao()">Iniciar sessão com este volume</button></section>`;
+  }
+  const p=produto(sessaoTreino.produtoId);
+  return `<section class="cartao"><h3>Sessão em andamento — ${esc(p?p.nome:"")} (${esc(sessaoTreino.estado)})</h3>
+    <div class="conta">Volume atual da banca: <b>${fmt(sessaoTreino.volumeAtual,3)} m³</b><br>
+    Passos já guardados nesta sessão: <b>${sessaoTreino.passos.length}</b></div>
+    <h3 style="margin-top:16px">Abasteceu? Informe o que entrou</h3>
+    <div class="campos2">
+      <div><label for="s-caixas">Caixas que entraram</label><input id="s-caixas" inputmode="decimal" placeholder="Ex.: 1" oninput="atualizarSessao()"></div>
+      <div><label for="s-kgcaixa">Kg líquido por caixa</label><input id="s-kgcaixa" inputmode="decimal" placeholder="Ex.: 20" oninput="atualizarSessao()"></div>
+      <div><label for="s-balanca">Ou peso na balança (kg)</label><input id="s-balanca" inputmode="decimal" oninput="atualizarSessao()"></div>
+      <div><label for="s-perda">Perda retirada (kg)</label><input id="s-perda" inputmode="decimal" placeholder="0,0" oninput="atualizarSessao()"></div>
+    </div>
+    <h3 style="margin-top:16px">Novo volume da banca</h3>
+    <label for="s-volume">Volume novo (m³) — ou cole o scan abaixo</label>
+    <input id="s-volume" inputmode="decimal" placeholder="Ex.: 0,109" oninput="atualizarSessao()">
+    <textarea id="s-scan-json" placeholder='{"volumeM3":0.109,"coveragePct":88,"mesh16x16":[...]}' style="margin-top:10px"></textarea>
+    <button class="btn claro" onclick="lerScanSessao()">Ler scan novo</button>
+    <div id="s-scan-info"></div>
+    <div class="conta" id="t-conta"></div><div id="t-erro"></div>
+    <button class="btn laranja" onclick="registrarPassoSessao()">Guardar passo e continuar</button>
+    <button class="btn claro" onclick="encerrarSessao()">Encerrar sessão</button>
+  </section>`;
+}
+function iniciarSessao(){
+  const volume=volumeTreino();
+  const caixaErro=document.getElementById("t-erro");
+  if(!isFinite(volume)||volume<=0){
+    caixaErro.innerHTML='<div class="erro">Informe o volume inicial da banca antes de começar.</div>'; return;
+  }
+  sessaoTreino={produtoId:document.getElementById("t-produto").value,
+    estado:estadoEscolhido("t"), volumeAtual:volume,
+    scanAtual:treinoFonteVolume==="scan"?treinoScan:null,
+    origemVolume:treinoFonteVolume, passos:[]};
+  treinoScan=null; render();
+}
+function lerScanSessao(){
+  const texto=document.getElementById("s-scan-json").value.trim();
+  const caixa=document.getElementById("s-scan-info");
+  if(!texto){ caixa.innerHTML='<div class="erro">Cole o JSON do scan novo.</div>'; return; }
+  let obj; try{ obj=JSON.parse(texto); }catch(e){ caixa.innerHTML='<div class="erro">Esse texto não é um JSON válido.</div>'; return; }
+  const r=validarScan(obj);
+  if(r.erro){ caixa.innerHTML='<div class="erro">'+esc(r.erro)+'</div>'; return; }
+  sessaoTreino.scanNovo=r.scan;
+  document.getElementById("s-volume").value=fmt(r.scan.volumeM3,3);
+  caixa.innerHTML=infoScanHTML(r.scan); atualizarSessao();
+}
+function contaSessao(){
+  const caixas=numero(document.getElementById("s-caixas").value)||0;
+  const kgCaixa=numero(document.getElementById("s-kgcaixa").value)||0;
+  const balanca=numero(document.getElementById("s-balanca").value)||0;
+  const perda=numero(document.getElementById("s-perda").value)||0;
+  const volumeNovo=numero(document.getElementById("s-volume").value);
+  const kg=caixas*kgCaixa+balanca-perda;
+  const dif=volumeNovo-sessaoTreino.volumeAtual;
+  return {caixas,kgCaixa,balanca,perda,kg,volumeNovo,dif,
+          densidade:(isFinite(dif)&&dif>0)?kg/dif:NaN};
+}
+function atualizarSessao(){
+  const conta=document.getElementById("t-conta"); if(!conta) return;
+  if(!sessaoTreino){ const v=volumeTreino();
+    conta.innerHTML="Volume inicial: <b>"+fmt(v,3)+" m³</b> ("+esc(treinoFonteVolume)+")"; return; }
+  if(!document.getElementById("s-caixas")) return;
+  const c=contaSessao();
+  conta.innerHTML=`Volume ${fmt(sessaoTreino.volumeAtual,3)} → ${fmt(c.volumeNovo,3)} m³ (diferença ${fmt(c.dif,3)} m³)<br>
+    Kg que entrou: <b>${fmt(c.kg)} kg</b>${c.perda?" (já descontada a perda)":""}<br>
+    Densidade deste passo: <b>${isFinite(c.densidade)?fmt(c.densidade,0)+" kg/m³":"—"}</b>`;
+}
+function registrarPassoSessao(){
+  const c=contaSessao();
+  const caixaErro=document.getElementById("t-erro");
+  const falhar=msg=>{ caixaErro.innerHTML='<div class="erro">'+esc(msg)+'</div>'; };
+  if(!isFinite(c.volumeNovo)||c.volumeNovo<=0) return falhar("Informe o novo volume da banca (digite ou leia o scan).");
+  if(c.dif<=0) return falhar("O volume novo precisa ser maior que o anterior. Confira a leitura.");
+  if(c.kg<=0) return falhar("Informe o kg que entrou (caixas × kg líquido ou balança).");
+  if(!densidadeValida(c.densidade))
+    return falhar("Densidade de "+fmt(c.densidade,0)+" kg/m³ fora do possível (80 a 950). Confira volume e kg — o passo não foi guardado.");
+  const scanNovo=sessaoTreino.scanNovo||null;
+  const cobertura=scanNovo?scanNovo.coveragePct:null;
+  const exemplo={id:novoId("ex"), criadoEm:Date.now(), produtoId:sessaoTreino.produtoId,
+    estado:sessaoTreino.estado, tipo:"antes-depois", densidade:c.densidade, kg:c.kg,
+    volume:c.dif, volumeAntes:sessaoTreino.volumeAtual, volumeDepois:c.volumeNovo,
+    perdaKg:c.perda, caixas:c.caixas, kgCaixa:c.kgCaixa, pesoBalanca:c.balanca,
+    origemVolume:scanNovo?"scan":"digitado",
+    origemPeso:(c.caixas>0&&c.kgCaixa>0?"caixas":"")+(c.balanca>0?(c.caixas>0?" + balança":"balança"):""),
+    coberturaPct:cobertura, scan:scanNovo, scanAntes:sessaoTreino.scanAtual||null,
+    pesoQualidade:pesoQualidade(scanNovo?"scan":"digitado",cobertura)};
+  S.exemplos.push(exemplo);
+  S.treinos.push({id:novoId("tr"), criadoEm:Date.now(), produtoId:sessaoTreino.produtoId,
+    estado:sessaoTreino.estado, tipo:"antes-depois", densidade:c.densidade, exemploId:exemplo.id});
+  salvar();
+  sessaoTreino.passos.push({densidade:c.densidade, kg:c.kg,
+    volumeAntes:sessaoTreino.volumeAtual, volumeDepois:c.volumeNovo});
+  sessaoTreino.volumeAtual=c.volumeNovo;
+  sessaoTreino.scanAtual=scanNovo; sessaoTreino.scanNovo=null;
+  avisar("ok","Passo guardado: "+fmt(c.densidade,0)+" kg/m³. Pode abastecer de novo ou encerrar.");
+  render();
+}
+function encerrarSessao(){
+  sessaoResumo=sessaoTreino?sessaoTreino.passos:[];
+  sessaoTreino=null; render();
+}
+
+/* ===== Base de kg ===== */
+function telaBase(){
+  const comTreino=new Set(S.exemplos.map(e=>e.produtoId)).size;
+  return `
+  <h2 class="titulo">Base de kg <span class="selo">${S.produtos.length} produtos</span></h2>
+  <p class="sub">Densidade aparente por produto e família. Começa pela tabela e o treinamento da loja corrige — exemplo com leitura boa pesa mais, e um exemplo ruim não derruba o valor.</p>
+  <div class="grade3">
+    <div class="numero"><b>${S.exemplos.length}</b><span>Exemplos válidos</span></div>
+    <div class="numero"><b>${comTreino}</b><span>Produtos com treino</span></div>
+    <div class="numero"><b>${S.produtos.length-comTreino}</b><span>Sem treino ainda</span></div>
+  </div>
+  <label for="base-busca">Buscar produto</label>
+  <input id="base-busca" type="search" placeholder="Buscar produto..." oninput="document.getElementById('base-lista').innerHTML=baseListaHTML(this.value)">
+  <div id="base-lista" style="margin-top:14px">${baseListaHTML("")}</div>`;
+}
+function baseListaHTML(termo){
+  const t=(termo||"").toLowerCase();
+  const lista=S.produtos.filter(p=>p.nome.toLowerCase().includes(t)||p.familia.toLowerCase().includes(t))
+    .sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  if(!lista.length) return `<p class="sub">Nenhum produto com esse nome.</p>`;
+  return lista.map(p=>{
+    const d=densidadeEfetiva(S,p.id,null);
+    return `<div class="item"><div class="info"><b>${esc(p.nome.toUpperCase())}</b>
+      <small>${esc(p.familia)} · tabela ${fmt(p.densidadeTabela,0)} · ${d.totalExemplos||0} exemplo(s)</small></div>
+      <span class="kg">${fmt(d.densidade,0)} <small>kg/m³</small></span>
+      <span class="selo ${d.fonte==="tabela"?"tabela":"aprendida"}">${d.fonte==="tabela"?"tabela":"aprendida"}</span></div>`;
+  }).join("");
+}
+
+/* ===== Backup ===== */
+function telaBackup(){
+  return `
+  <h2 class="titulo">Backup e sincronização <span class="selo">v 1.0.0</span></h2>
+  <p class="sub">Os dados ficam só neste aparelho. Restaurar só acrescenta o que ainda não existe — nunca apaga o que já tem.</p>
+  <section class="cartao"><h3>Backup completo</h3>
+    <p class="sub">Inventários, bancas, produtos, exemplos e treinos (com as malhas dos scans).</p>
+    <button class="btn" onclick="baixarBackup(false)">⬇ Baixar backup JSON</button>
+    <button class="btn claro" onclick="document.getElementById('restaurar-arquivo').click()">⬆ Restaurar backup</button>
+    <input id="restaurar-arquivo" type="file" accept=".json,application/json" hidden onchange="restaurarBackup(this,false)">
+  </section>
+  <section class="cartao"><h3>Aprendizado (instalação nova) <span class="selo aprendida">privado</span></h3>
+    <p class="sub">Baixe produtos, exemplos e treinos e importe no outro aparelho. Sem token, sem conta.</p>
+    <div class="linha-botoes">
+      <button class="btn claro" onclick="baixarBackup(true)">Baixar aprendizado</button>
+      <button class="btn claro" onclick="document.getElementById('aprendizado-arquivo').click()">Importar</button>
+    </div>
+    <input id="aprendizado-arquivo" type="file" accept=".json,application/json" hidden onchange="restaurarBackup(this,true)">
+  </section>
+  <div id="backup-resultado"></div>`;
+}
+function baixarBackup(somenteAprendizado){
+  const dados=somenteAprendizado
+    ? {versao:1,tipo:"aprendizado",exportadoEm:new Date().toISOString(),produtos:S.produtos,exemplos:S.exemplos,treinos:S.treinos}
+    : {versao:1,tipo:"completo",exportadoEm:new Date().toISOString(),produtos:S.produtos,exemplos:S.exemplos,treinos:S.treinos,inventarios:S.inventarios};
+  baixarArquivo((somenteAprendizado?"aprendizado-balanco-":"backup-balanco-")+hojeISO()+".json",
+    JSON.stringify(dados,null,2),"application/json");
+}
+function restaurarBackup(input,somenteAprendizado){
+  const arquivo=input.files&&input.files[0]; if(!arquivo) return;
+  arquivo.text().then(texto=>{
+    const caixa=document.getElementById("backup-resultado");
+    let dados; try{ dados=JSON.parse(texto); }
+    catch(e){ caixa.innerHTML='<div class="erro">Esse arquivo não é um backup válido.</div>'; return; }
+    const r=mesclarBackup(S,dados,somenteAprendizado);
+    salvar();
+    caixa.innerHTML=`<div class="ok">Restauração concluída. Acrescentado: ${r.inventarios} inventário(s), ${r.bancas} banca(s), ${r.exemplos} exemplo(s), ${r.treinos} treino(s), ${r.produtos} produto(s). Nada foi apagado.</div>`;
+  });
+}
+
+/* ===== Ajuda ===== */
+function telaAjuda(){
+  return `
+  <h2 class="titulo">Ajuda e preparações <span class="selo">v 1.0.0</span></h2>
+  <p class="sub">O que foi criado, o que ficou de fora e como testar na banca real.</p>
+  <section class="cartao"><h3>O que foi criado</h3>
+    <ul class="lista">
+      <li>Inventário por data, com várias bancas do mesmo produto somando sem sobrescrever.</li>
+      <li>Banca independente, sem fila obrigatória: abre qualquer banca em qualquer ordem.</li>
+      <li>Scanner integrado pelo link: o scanner AR abre o aplicativo já com volume, alturas, cobertura e malha; também dá para colar o JSON ou escolher o arquivo.</li>
+      <li>Reserva por foto (estimativa) e cálculo manual por medidas × ocupação.</li>
+      <li>Treinamento como centro do aprendizado: volume e peso real por qualquer caminho, antes/depois e sessão abastecendo.</li>
+      <li>Base de kg que aprende com os exemplos, com trava de sanidade.</li>
+      <li>Backup completo e aprendizado para outro aparelho, sem conta e sem token.</li>
+      <li>Funciona sem internet depois da primeira abertura; os dados ficam só no aparelho.</li>
+    </ul></section>
+  <section class="cartao"><h3>O que ficou de fora</h3>
+    <ul class="lista">
+      <li>O scanner AR em si continua sendo o aplicativo Android separado — este aqui recebe a leitura dele pelo link ou pelo arquivo.</li>
+      <li>Sem login e sem nuvem: para levar os dados a outro aparelho, use o backup.</li>
+      <li>A foto da reserva não é guardada — só os pontos marcados e a estimativa.</li>
+    </ul>
+    <div class="aviso">Se trocar de celular, baixe o backup antes e restaure no aparelho novo. Não limpe os dados do site no navegador, porque é lá que o inventário fica guardado.</div>
+  </section>
+  <section class="cartao"><h3>Módulo Android (scanner AR) <span class="selo">especificação</span></h3>
+    <p class="sub">Formato do link e do JSON que este aplicativo recebe do scanner.</p>
+    <button class="btn" onclick="baixarEspecificacao()">⬇ Baixar especificação .md</button>
+  </section>
+  <section class="cartao"><h3>Como testar na banca real</h3>
+    <p class="sub">Ordem sugerida para não confiar em número não validado.</p>
+    <ul class="lista">
+      <li><b>Banca vazia:</b> escaneie sem produto. O volume deve ficar abaixo de 0,008 m³, altura média abaixo de 1 cm e pico abaixo de 3 cm.</li>
+      <li><b>Caixa conhecida:</b> coloque uma caixa fechada de peso conhecido na banca, escaneie e confira se o kg bate; guarde como exemplo no Treinamento.</li>
+      <li><b>Banca cheia conhecida:</b> encha com caixas contadas (kg líquido), escaneie e treine — a densidade aprendida deve se aproximar do real.</li>
+      <li><b>Repetição:</b> escaneie a mesma banca 3 vezes sem mexer; os volumes devem ficar próximos (diferença pequena).</li>
+      <li><b>Cobertura baixa:</b> se a leitura vier abaixo de 80%, o selo "estimado" aparece — ande mais em volta da banca e escaneie de novo.</li>
+    </ul></section>`;
+}
+function baixarEspecificacao(){
+  const texto = [
+"# Especificação — integração do scanner AR com o Balanço Hortifruti",
+"",
+"O scanner Android (Kotlin/ARCore) entrega a leitura de duas formas equivalentes:",
+"",
+"## 1. Link de abertura (preferido)",
+"",
+"```",
+"https://joaocarlooffice-source.github.io/balanco-hortifruti/?scan=1&volumeM3=0.138&avgHeightM=0.17&peakM=0.27&coveragePct=93&baseComprimentoM=0.93&baseLarguraM=0.89&mesh16x16=<256 alturas em cm separadas por vírgula>",
+"```",
+"",
+"Ao abrir, o aplicativo cai direto em \"nova banca a partir do scan\" no inventário de hoje.",
+"Depois de salvar ou cancelar, os parâmetros são limpos da URL para não duplicar a banca.",
+"",
+"## 2. JSON (colar no aplicativo ou arquivo)",
+"",
+"```json",
+'{"volumeM3":0.138,"avgHeightM":0.17,"peakM":0.27,"coveragePct":93,"baseComprimentoM":0.93,"baseLarguraM":0.89,"mesh16x16":[/* 256 alturas em cm */]}',
+"```",
+"",
+"## Campos",
+"",
+"| Campo | Obrigatório | Significado |",
+"|---|---|---|",
+"| volumeM3 | sim | Volume do monte acima do fundo da cuba, em m³ |",
+"| avgHeightM | não | Altura média do monte, em m |",
+"| peakM | não | Pico de altura, em m |",
+"| coveragePct | não | Cobertura da leitura, 0–100; abaixo de 80 o aplicativo marca \"estimado\" |",
+"| baseComprimentoM / baseLarguraM | não | Medidas da base marcada, em m |",
+"| mesh16x16 | não | 256 alturas em cm (grade 16×16, linha a linha); fica guardada na banca e entra no backup |",
+"",
+"O kg é calculado no aplicativo: volume × densidade aprendida do produto (preferindo o mesmo estado da banca)."
+].join("\n");
+  baixarArquivo("especificacao-scanner-balanco-hortifruti.md", texto, "text/markdown;charset=utf-8");
+}
+
+/* ===== Renderização e início ===== */
+function aoMudarProduto(){
+  if(tela==="banca") atualizarContaBanca();
+  else if(tela==="scanner") atualizarFoto();
+  else if(tela==="treinos") atualizarTreino();
+}
+function render(){
+  renderMenu();
+  const telas={inicio:telaInicio,inventario:telaInventario,banca:telaBanca,scanner:telaScanner,
+               base:telaBase,treinos:telaTreinos,backup:telaBackup,ajuda:telaAjuda};
+  let html="";
+  if(mensagem){ html+=`<div class="${mensagem.tipo==="ok"?"ok":"erro"}">${esc(mensagem.texto)}</div>`; mensagem=null; }
+  html+=(telas[tela]||telaInicio)();
+  document.getElementById("app").innerHTML=html;
+  if(tela==="banca") atualizarContaBanca();
+  if(tela==="scanner"){ desenharPontosFoto(); atualizarFoto(); }
+  if(tela==="treinos"){ desenharPontosTreino(); atualizarTreino(); }
+}
+if(typeof document!=="undefined"){
+  carregar();
+  const recebido=scanDaUrl(location.search);
+  if(recebido&&recebido.scan){
+    dataAtual=hojeISO(); inventario(dataAtual,true);
+    scanPendente=recebido.scan; origemBanca="scan"; bancaEditando=null; tela="banca";
+  }else if(recebido&&recebido.erro){
+    avisar("erro","O scan que chegou pelo link não veio válido: "+recebido.erro);
+    tela="scanner";
+  }
+  render();
+  if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
+}
+</script>
+</body>
+</html>
