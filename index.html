@@ -91,7 +91,7 @@ ul.lista{line-height:1.65;padding-left:22px}
 <header class="topo">
   <div class="logo" aria-hidden="true">🌿</div>
   <div><h1>Balanço Hortifruti</h1><small>HORTIFRUTI</small></div>
-  <span class="versao">v 1.0.0</span>
+  <span class="versao">v 1.0.1</span>
 </header>
 <main id="app" aria-live="polite"></main>
 <nav class="menu" id="menu" aria-label="Menu principal"></nav>
@@ -233,6 +233,7 @@ function carregar(){
     if(dados && dados.versao===1){ S = Object.assign(estadoInicial(), dados);
       // produtos novos da tabela entram sem apagar os guardados
       for(const p of PRODUTOS_BASE) if(!S.produtos.find(x=>x.id===p.id)) S.produtos.push(JSON.parse(JSON.stringify(p)));
+      if(S.sessaoTreino && S.sessaoTreino.produtoId){ sessaoTreino=S.sessaoTreino; treinoModo="sessao"; }
     } } }catch(e){}
 }
 function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(S)); }catch(e){ alert("Não consegui salvar no aparelho. Confira o espaço livre."); } }
@@ -434,7 +435,8 @@ function telaBanca(){
       ${scan.peakM!=null?`Pico: ${fmt(scan.peakM,2)} m<br>`:""}
       ${scan.coveragePct!=null?`Cobertura da leitura: ${fmt(scan.coveragePct,0)}%${scan.coveragePct<80?" — abaixo de 80%, trate como estimativa":""}<br>`:""}
       ${scan.baseComprimentoM?`Base: ${fmt(scan.baseComprimentoM,2)} × ${fmt(scan.baseLarguraM,2)} m<br>`:""}
-      </div>${malhaHTML(scan.mesh16x16)}</section>`;
+      </div>${malhaHTML(scan.mesh16x16)}
+      ${!b?'<button class="btn claro" onclick="usarScanNoTreino()">🎓 Usar este scan no Treinamento</button>':""}</section>`;
   }
   let medidas = "";
   if(origemBanca==="manual"){
@@ -607,6 +609,15 @@ function mostrarScan(scan){
   dataAtual=hojeISO(); inventario(dataAtual,true);
   bancaEditando=null; origemBanca="scan"; ir("banca");
 }
+function usarScanNoTreino(){
+  if(!scanPendente) return;
+  treinoScan=scanPendente; scanPendente=null;
+  treinoFonteVolume="scan"; if(treinoModo==="sessao") treinoModo="direto";
+  limparParametrosUrl();
+  avisar("ok","Scan levado para o Treinamento: volume "+fmt(treinoScan.volumeM3,3)+" m³. Informe o peso real e guarde o exemplo.");
+  ir("treinos");
+}
+function salvarSessao(){ S.sessaoTreino=sessaoTreino; salvar(); }
 function lerScanColado(){
   const texto=document.getElementById("scan-json").value.trim();
   const caixa=document.getElementById("scan-resultado");
@@ -732,7 +743,7 @@ function blocoVolumeTreino(){
   const fontes = [["scan","⌗ Scan"],["manual","📐 Medidas"],["foto","📷 Foto"],["digitado","⌨ Volume direto"]];
   let painel = "";
   if(treinoFonteVolume==="scan"){
-    painel = `<p class="pequeno">Cole o JSON do scan, selecione o arquivo — ou escaneie e o scanner abre o aplicativo já com a leitura.</p>
+    painel = `<p class="pequeno">Cole o JSON do scan, selecione o arquivo — ou escaneie: o scanner abre o aplicativo com a leitura e você toca em "Usar este scan no Treinamento".</p>
       <textarea id="t-scan-json" placeholder='{"volumeM3":0.138,"avgHeightM":0.17,"peakM":0.27,"coveragePct":93,"mesh16x16":[...]}'></textarea>
       <div class="linha-botoes">
         <button class="btn claro" onclick="document.getElementById('t-scan-arquivo').click()">⬆ Arquivo do scan</button>
@@ -999,10 +1010,10 @@ function blocoSessao(){
     </div>
     <h3 style="margin-top:16px">Novo volume da banca</h3>
     <label for="s-volume">Volume novo (m³) — ou cole o scan abaixo</label>
-    <input id="s-volume" inputmode="decimal" placeholder="Ex.: 0,109" oninput="atualizarSessao()">
+    <input id="s-volume" inputmode="decimal" placeholder="Ex.: 0,109" value="${sessaoTreino.scanNovo?fmt(sessaoTreino.scanNovo.volumeM3,3):""}" oninput="atualizarSessao()">
     <textarea id="s-scan-json" placeholder='{"volumeM3":0.109,"coveragePct":88,"mesh16x16":[...]}' style="margin-top:10px"></textarea>
     <button class="btn claro" onclick="lerScanSessao()">Ler scan novo</button>
-    <div id="s-scan-info"></div>
+    <div id="s-scan-info">${sessaoTreino.scanNovo?infoScanHTML(sessaoTreino.scanNovo):""}</div>
     <div class="conta" id="t-conta"></div><div id="t-erro"></div>
     <button class="btn laranja" onclick="registrarPassoSessao()">Guardar passo e continuar</button>
     <button class="btn claro" onclick="encerrarSessao()">Encerrar sessão</button>
@@ -1018,7 +1029,7 @@ function iniciarSessao(){
     estado:estadoEscolhido("t"), volumeAtual:volume,
     scanAtual:treinoFonteVolume==="scan"?treinoScan:null,
     origemVolume:treinoFonteVolume, passos:[]};
-  treinoScan=null; render();
+  treinoScan=null; salvarSessao(); render();
 }
 function lerScanSessao(){
   const texto=document.getElementById("s-scan-json").value.trim();
@@ -1027,7 +1038,7 @@ function lerScanSessao(){
   let obj; try{ obj=JSON.parse(texto); }catch(e){ caixa.innerHTML='<div class="erro">Esse texto não é um JSON válido.</div>'; return; }
   const r=validarScan(obj);
   if(r.erro){ caixa.innerHTML='<div class="erro">'+esc(r.erro)+'</div>'; return; }
-  sessaoTreino.scanNovo=r.scan;
+  sessaoTreino.scanNovo=r.scan; salvarSessao();
   document.getElementById("s-volume").value=fmt(r.scan.volumeM3,3);
   caixa.innerHTML=infoScanHTML(r.scan); atualizarSessao();
 }
@@ -1078,13 +1089,13 @@ function registrarPassoSessao(){
   sessaoTreino.passos.push({densidade:c.densidade, kg:c.kg,
     volumeAntes:sessaoTreino.volumeAtual, volumeDepois:c.volumeNovo});
   sessaoTreino.volumeAtual=c.volumeNovo;
-  sessaoTreino.scanAtual=scanNovo; sessaoTreino.scanNovo=null;
+  sessaoTreino.scanAtual=scanNovo; sessaoTreino.scanNovo=null; salvarSessao();
   avisar("ok","Passo guardado: "+fmt(c.densidade,0)+" kg/m³. Pode abastecer de novo ou encerrar.");
   render();
 }
 function encerrarSessao(){
   sessaoResumo=sessaoTreino?sessaoTreino.passos:[];
-  sessaoTreino=null; render();
+  sessaoTreino=null; salvarSessao(); render();
 }
 
 /* ===== Base de kg ===== */
@@ -1119,7 +1130,7 @@ function baseListaHTML(termo){
 /* ===== Backup ===== */
 function telaBackup(){
   return `
-  <h2 class="titulo">Backup e sincronização <span class="selo">v 1.0.0</span></h2>
+  <h2 class="titulo">Backup e sincronização <span class="selo">v 1.0.1</span></h2>
   <p class="sub">Os dados ficam só neste aparelho. Restaurar só acrescenta o que ainda não existe — nunca apaga o que já tem.</p>
   <section class="cartao"><h3>Backup completo</h3>
     <p class="sub">Inventários, bancas, produtos, exemplos e treinos (com as malhas dos scans).</p>
@@ -1159,7 +1170,7 @@ function restaurarBackup(input,somenteAprendizado){
 /* ===== Ajuda ===== */
 function telaAjuda(){
   return `
-  <h2 class="titulo">Ajuda e preparações <span class="selo">v 1.0.0</span></h2>
+  <h2 class="titulo">Ajuda e preparações <span class="selo">v 1.0.1</span></h2>
   <p class="sub">O que foi criado, o que ficou de fora e como testar na banca real.</p>
   <section class="cartao"><h3>O que foi criado</h3>
     <ul class="lista">
@@ -1252,7 +1263,11 @@ function render(){
 if(typeof document!=="undefined"){
   carregar();
   const recebido=scanDaUrl(location.search);
-  if(recebido&&recebido.scan){
+  if(recebido&&recebido.scan&&sessaoTreino){
+    sessaoTreino.scanNovo=recebido.scan; salvarSessao();
+    treinoModo="sessao"; tela="treinos";
+    avisar("ok","Scan novo chegou na sessão de treino: volume "+fmt(recebido.scan.volumeM3,3)+" m³. Informe o kg que entrou e guarde o passo.");
+  }else if(recebido&&recebido.scan){
     dataAtual=hojeISO(); inventario(dataAtual,true);
     scanPendente=recebido.scan; origemBanca="scan"; bancaEditando=null; tela="banca";
   }else if(recebido&&recebido.erro){

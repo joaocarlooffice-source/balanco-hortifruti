@@ -1,7 +1,7 @@
 // Balanço Hortifruti — funciona offline depois da primeira abertura.
 // Cache do "app shell": a página, o manifesto e os ícones.
 // Os dados do inventário ficam no localStorage do aparelho, nunca aqui.
-const CACHE = "balanco-hortifruti-v1";
+const CACHE = "balanco-hortifruti-v2";
 const ARQUIVOS = [
   "./",
   "./index.html",
